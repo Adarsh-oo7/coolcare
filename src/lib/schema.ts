@@ -1,0 +1,141 @@
+import { BUSINESS_CONFIG } from "@/config/business";
+import { CONFIRMED_MAIN_AREAS, FaqItem, SERVICES } from "@/data/seo-data";
+
+export function buildHvacBusinessSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HVACBusiness",
+    "@id": `${BUSINESS_CONFIG.siteUrl}/#hvac-business`,
+    name: BUSINESS_CONFIG.brandName,
+    alternateName: BUSINESS_CONFIG.legalName,
+    url: BUSINESS_CONFIG.siteUrl,
+    logo: `${BUSINESS_CONFIG.siteUrl}/images/cool-care-logo.png`,
+    image: `${BUSINESS_CONFIG.siteUrl}/images/cool-care-og-banner.jpg`,
+    description:
+      "Trusted by 5,000+ clients across Thiruvananthapuram (Trivandrum). Cool Care provides doorstep residential and commercial AC repair, split & window AC servicing, deep cleaning, AC gas filling, installation, uninstallation, and shifting.",
+    slogan: "5,000+ Clients Served Across Thiruvananthapuram & Nearby Towns",
+    telephone: BUSINESS_CONFIG.phoneHref,
+    email: BUSINESS_CONFIG.email,
+    priceRange: "$$",
+    sameAs: [BUSINESS_CONFIG.googleBusinessProfileUrl],
+    knowsAbout: [
+      "AC repair in Trivandrum",
+      "AC service in Thiruvananthapuram",
+      "Split AC deep cleaning and servicing",
+      "Window AC repair",
+      "Inverter AC troubleshooting",
+      "AC gas filling and refrigerant leak checking",
+      "AC installation and uninstallation",
+      "AC shifting and relocation",
+      "Commercial AC maintenance",
+      "AC water leakage repair",
+      "AC not cooling troubleshooting",
+    ],
+    areaServed: CONFIRMED_MAIN_AREAS.map((area) => ({
+      "@type": "AdministrativeArea",
+      name: `${area}, Kerala, India`,
+    })),
+    openingHoursSpecification: BUSINESS_CONFIG.openingHoursSchema.map((item) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: item.dayOfWeek,
+      opens: item.opens,
+      closes: item.closes,
+    })),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "AC Repair & Maintenance Services in Thiruvananthapuram",
+      itemListElement: SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.summary,
+          url: `${BUSINESS_CONFIG.siteUrl}/ac-services-trivandrum/#${service.id}`,
+          areaServed: {
+            "@type": "City",
+            name: "Thiruvananthapuram",
+          },
+        },
+      })),
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: BUSINESS_CONFIG.phoneHref,
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["English", "Malayalam"],
+    },
+  };
+}
+
+export function buildWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${BUSINESS_CONFIG.siteUrl}/#website`,
+    url: BUSINESS_CONFIG.siteUrl,
+    name: `${BUSINESS_CONFIG.brandName} – AC Service & Repair in Thiruvananthapuram`,
+    inLanguage: ["en-IN", "ml-IN"],
+    publisher: {
+      "@id": `${BUSINESS_CONFIG.siteUrl}/#hvac-business`,
+    },
+  };
+}
+
+export function buildFaqSchema(faqs: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+export function buildServicesBreadcrumbSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home – AC Service Trivandrum",
+        item: `${BUSINESS_CONFIG.siteUrl}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "AC Services & Areas in Trivandrum",
+        item: `${BUSINESS_CONFIG.siteUrl}/ac-services-trivandrum/`,
+      },
+    ],
+  };
+}
+
+export function buildWebPageSchema(params: {
+  url: string;
+  name: string;
+  description: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${params.url}#webpage`,
+    url: params.url,
+    name: params.name,
+    description: params.description,
+    inLanguage: "en-IN",
+    isPartOf: {
+      "@id": `${BUSINESS_CONFIG.siteUrl}/#website`,
+    },
+    about: {
+      "@id": `${BUSINESS_CONFIG.siteUrl}/#hvac-business`,
+    },
+  };
+}
