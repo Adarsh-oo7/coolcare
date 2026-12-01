@@ -142,3 +142,23 @@ export function buildWebPageSchema(params: {
     },
   };
 }
+
+export function buildVideoSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: "Cool Care Service & Maintenance – AC Repair & Service in Thiruvananthapuram",
+    description:
+      "Watch Cool Care explain proper AC care, repair, deep cleaning, AC piping, gas filling, and AMC maintenance for Split, Window, Cassette, Ductable, Centralised, and Tower ACs across Thiruvananthapuram (Trivandrum).",
+    thumbnailUrl: [
+      `${BUSINESS_CONFIG.siteUrl}/images/cool-care-work-video-poster.jpg`,
+    ],
+    contentUrl: `${BUSINESS_CONFIG.siteUrl}/videos/cool-care-ac-service-trivandrum.mp4`,
+    uploadDate: "2026-11-30T14:25:30+05:30",
+    duration: "PT47S",
+    inLanguage: "ml-IN",
+    publisher: {
+      "@id": `${BUSINESS_CONFIG.siteUrl}/#hvac-business`,
+    },
+  };
+}

@@ -27,12 +27,13 @@ import {
   TRUST_STATS,
   WHY_CHOOSE_POINTS,
 } from "@/data/seo-data";
-import { buildFaqSchema, buildWebPageSchema } from "@/lib/schema";
+import { buildFaqSchema, buildVideoSchema, buildWebPageSchema } from "@/lib/schema";
 import { CallButton, WhatsAppButton } from "@/components/ActionButtons";
 import { BookingForm } from "@/components/BookingForm";
 import { LocalityExplorer } from "@/components/LocalityExplorer";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { VideoShowcase } from "@/components/VideoShowcase";
 
 const HOME_TITLE = "AC Service & Repair in Trivandrum | 5,000+ Clients | Cool Care";
 const HOME_DESCRIPTION =
@@ -75,6 +76,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const faqSchema = buildFaqSchema(HOME_FAQS);
+  const videoSchema = buildVideoSchema();
   const webPageSchema = buildWebPageSchema({
     url: `${BUSINESS_CONFIG.siteUrl}/`,
     name: HOME_TITLE,
@@ -90,6 +92,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
       />
 
       {/* 1. HERO SECTION — Full Light-Blue Theme with Clearly Visible Subtle HVAC Background */}
@@ -448,6 +454,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 3B. OFFICIAL COOL CARE VIDEO SHOWCASE */}
+      <VideoShowcase />
 
       {/* 4. WHY CHOOSE COOL CARE + REAL-WORK PHOTO SHOWCASE */}
       <section className="bg-cooling-dots border-y border-sky-200/80 bg-[#DCEEFF] py-14 sm:py-20">

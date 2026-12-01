@@ -6,3 +6,4 @@ out/
 *.log
 *.tsbuildinfo
 next-env.d.ts
+public/images/VIDEO-*.mp4
