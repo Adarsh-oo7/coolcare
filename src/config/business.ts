@@ -15,7 +15,9 @@ export const BUSINESS_CONFIG = {
   phoneDisplay: process.env.NEXT_PUBLIC_BUSINESS_PHONE_DISPLAY || "+91 99475 05260",
   phoneHref: process.env.NEXT_PUBLIC_BUSINESS_PHONE_HREF || "+919947505260",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919947505260",
-  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "service@coolcareacservice.com",
+  email:
+    process.env.NEXT_PUBLIC_BUSINESS_EMAIL ||
+    "coolcareacrepairingandservice@gmail.com",
 
   // Service-Area Business (SAB) details — no fake street address published
   clientsServed: "5,000+",

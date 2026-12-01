@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS_CONFIG.siteUrl),
   applicationName: BUSINESS_CONFIG.brandName,
   authors: [{ name: BUSINESS_CONFIG.legalName }],
+  verification: {
+    google: "SOmz2huH3ojR2HhuoJAKezvQ4u9G8_XiwOCffTSQMPQ",
+  },
   robots: {
     index: true,
     follow: true,
