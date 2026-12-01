@@ -32,9 +32,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { BookingForm } from "@/components/BookingForm";
 
 const SERVICES_TITLE =
-  "AC Repair, Gas Filling & Installation in Trivandrum | Cool Care";
+  "AC Repair, Piping, Gas Filling, AMC & Installation in Trivandrum | Cool Care";
 const SERVICES_DESCRIPTION =
-  "5,000+ clients served across Thiruvananthapuram. Split & window AC repair, deep cleaning, gas refill, installation, shifting & commercial AC service. Call +91 99475 05260.";
+  "5,000+ clients served across Thiruvananthapuram. AC repair, installation, uninstallation, AC piping, gas filling & AMC for Split, Window, Cassette, Ductable, Centralised & Tower AC (all companies). Call +91 99475 05260.";
 
 export const metadata: Metadata = {
   title: SERVICES_TITLE,
@@ -43,12 +43,18 @@ export const metadata: Metadata = {
     "AC repair and service in Trivandrum",
     "Split AC service Trivandrum",
     "Window AC repair Trivandrum",
-    "Inverter AC repair Trivandrum",
+    "Cassette AC service Trivandrum",
+    "Ductable AC repair Thiruvananthapuram",
+    "Centralised AC maintenance Trivandrum",
+    "Tower AC service Trivandrum",
+    "AC piping services Trivandrum",
+    "AC copper piping Thiruvananthapuram",
+    "AC AMC services Trivandrum",
     "AC gas filling Trivandrum",
     "AC deep cleaning Trivandrum",
-    "AC installation Trivandrum",
-    "AC uninstallation and shifting Trivandrum",
-    "Commercial AC maintenance Thiruvananthapuram",
+    "AC installation and uninstallation Trivandrum",
+    "AC shifting Trivandrum",
+    "All brand AC service Trivandrum",
     "AC not cooling repair",
     "AC water leakage repair",
   ],
@@ -134,11 +140,15 @@ export default function AcServicesTrivandrumPage() {
             <p className="mt-4 text-sm leading-relaxed text-slate-800 sm:text-base lg:text-lg">
               Trusted by over{" "}
               <strong className="font-bold text-[#0A274D]">5,000+ clients</strong> across
-              Thiruvananthapuram. Cool Care delivers residential and commercial air
-              conditioning repair, split &amp; window AC deep cleaning, refrigerant leak
-              checking &amp; gas filling, installation, and AC shifting across Trivandrum,
-              Attingal, Kazhakkoottam, Pattom, Kowdiar, Karamana, Venjaramoodu, Varkala,
-              and Killimanoor.
+              Thiruvananthapuram. Cool Care delivers{" "}
+              <strong className="font-semibold text-[#0A274D]">
+                AC repair, installation, uninstallation, AC piping services, gas filling
+                &amp; AC AMC services
+              </strong>{" "}
+              for Split, Window, Cassette, Ductable, Centralised, and Tower AC systems
+              across <strong className="font-semibold text-[#0A274D]">all companies</strong>{" "}
+              in Trivandrum, Attingal, Kazhakkoottam, Pattom, Kowdiar, Karamana,
+              Venjaramoodu, Varkala, and Killimanoor.
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -188,10 +198,18 @@ export default function AcServicesTrivandrumPage() {
         </div>
       </section>
 
-      {/* AC TYPES COVERED SEO STRIP (Split • Window • Inverter • Commercial) */}
-      <section className="border-b border-sky-200/80 bg-[#E2F0FF] py-8 sm:py-10">
+      {/* AC TYPES COVERED SEO STRIP (All 6 Confirmed Systems + All Companies) */}
+      <section className="border-b border-sky-200/80 bg-[#E2F0FF] py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mb-6 text-center">
+            <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00449E] ring-1 ring-sky-200/80">
+              Service &amp; Maintenance for All Companies
+            </span>
+            <h2 className="mt-2.5 text-xl font-extrabold text-[#0A274D] sm:text-2xl">
+              Split, Window, Cassette, Ductable, Centralised &amp; Tower AC
+            </h2>
+          </div>
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {AC_TYPES_SUPPORTED.map((unit) => (
               <div
                 key={unit.name}
@@ -199,7 +217,7 @@ export default function AcServicesTrivandrumPage() {
               >
                 <div className="flex items-center gap-2 text-[#00449E]">
                   <Wind className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <h2 className="text-sm font-bold text-[#0A274D]">{unit.name}</h2>
+                  <h3 className="text-sm font-bold text-[#0A274D]">{unit.name}</h3>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                   {unit.detail}

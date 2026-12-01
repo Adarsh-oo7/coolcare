@@ -5,6 +5,8 @@ import {
   PlusSquare,
   Truck,
   Building2,
+  Waypoints,
+  CalendarCheck2,
 } from "lucide-react";
 import type { ServiceItem } from "@/data/seo-data";
 
@@ -26,6 +28,10 @@ export function ServiceIcon({
       return <PlusSquare className={className} aria-hidden="true" />;
     case "truck":
       return <Truck className={className} aria-hidden="true" />;
+    case "piping":
+      return <Waypoints className={className} aria-hidden="true" />;
+    case "amc":
+      return <CalendarCheck2 className={className} aria-hidden="true" />;
     case "building":
       return <Building2 className={className} aria-hidden="true" />;
   }

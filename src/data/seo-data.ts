@@ -9,7 +9,15 @@ export interface ServiceItem {
   whatsappPrompt: string;
   image: string;
   imageAlt: string;
-  iconName: "wrench" | "sparkles" | "gauge" | "plus-square" | "truck" | "building";
+  iconName:
+    | "wrench"
+    | "sparkles"
+    | "gauge"
+    | "plus-square"
+    | "truck"
+    | "piping"
+    | "amc"
+    | "building";
 }
 
 export interface ProblemItem {
@@ -215,27 +223,78 @@ export const SERVICES: ServiceItem[] = [
     iconName: "truck",
   },
   {
-    id: "commercial-ac-service",
-    title: "Commercial AC Services",
-    shortTitle: "Commercial AC Services",
+    id: "ac-piping-services",
+    title: "AC Piping Services (Copper & Drain Piping)",
+    shortTitle: "AC Piping Services",
     summary:
-      "Air conditioning servicing, repair, installation and periodic maintenance for offices, retail shops and commercial establishments.",
+      "Concealed and exposed AC copper piping, thermal insulation, drain line routing, and pressure testing for new homes, renovations, and commercial buildings.",
     detailedIntro:
-      "Commercial spaces run air conditioners for longer daily hours, making reliable maintenance essential to avoid downtime and high electricity bills. Contact Cool Care to discuss your business units and maintenance schedule.",
+      "Building a new house, renovating an apartment, or setting up an office in Thiruvananthapuram? Cool Care provides neat, leak-tested AC copper piping and drainage line installations sized cleanly for split, cassette, ductable, and centralised AC systems.",
     includes: [
-      "Servicing & repair for offices and workspaces",
-      "Retail shops, showrooms, and clinics",
-      "Commercial buildings & multi-unit establishments",
-      "Periodic filter cleaning, coil maintenance & breakdown support",
-      "Clear communication on repair scope and unit counts",
+      "Concealed copper piping during construction & renovation",
+      "Exposed copper line routing with neat PVC trunking & casing",
+      "Quality thermal foam insulation & protective wrapping",
+      "Properly sloped condensate drain pipe installation",
+      "Nitrogen / pressure leak testing before wall plastering",
+      "Piping support for Split, Cassette, Ductable & Centralised AC",
     ],
     localNote:
-      "Supporting commercial AC service around Technopark, Kazhakkoottam, Thampanoor, Palayam, Pattom, Attingal, and Varkala.",
+      "Available for new homes, villas, flats & commercial builds in Thiruvananthapuram, Kazhakkoottam, Pattom, Attingal, Varkala & Venjaramoodu.",
     whatsappPrompt:
-      "Hi Cool Care, I would like to enquire about Commercial AC servicing and maintenance for our business.",
+      "Hi Cool Care, I need AC piping services (copper piping / concealed piping) for my building.",
+    image: "/images/ac-installation-commercial.jpg",
+    imageAlt:
+      "Professional AC copper piping and concealed AC line installation services in Thiruvananthapuram by Cool Care",
+    iconName: "piping",
+  },
+  {
+    id: "ac-amc-services",
+    title: "AC AMC Services (Annual Maintenance Contracts)",
+    shortTitle: "AC AMC Services",
+    summary:
+      "Scheduled Annual Maintenance Contracts (AMC) for residential homes, offices, shops, clinics, and commercial spaces to keep all AC brands running reliably year-round.",
+    detailedIntro:
+      "Avoid sudden summer breakdowns and high electricity bills with Cool Care's AC AMC Services. We offer structured preventive maintenance plans covering Split, Window, Cassette, Ductable, Centralised, and Tower AC systems for all companies.",
+    includes: [
+      "Scheduled periodic filter, coil & condenser cleaning visits",
+      "Preventive electrical, drainage & cooling performance inspections",
+      "Priority breakdown troubleshooting support for AMC units",
+      "Coverage for Split, Window, Cassette, Ductable & Tower ACs",
+      "Service & maintenance plans for all AC brands and companies",
+      "Customized single-home or multi-unit commercial AMC schedules",
+    ],
+    localNote:
+      "Offering AC AMC services for homes, offices, clinics & shops across Trivandrum, Technopark, Pattom, Kowdiar, Karamana & Attingal.",
+    whatsappPrompt:
+      "Hi Cool Care, I would like details and pricing for AC AMC (Annual Maintenance Contract) services.",
+    image: "/images/ac-deep-cleaning-service.jpg",
+    imageAlt:
+      "Scheduled AC AMC annual maintenance and preventive servicing in Trivandrum by Cool Care",
+    iconName: "amc",
+  },
+  {
+    id: "commercial-ac-service",
+    title: "Commercial, Cassette, Ductable, Centralised & Tower AC Services",
+    shortTitle: "Commercial & Central AC",
+    summary:
+      "Expert servicing, repair, installation & maintenance for Cassette AC, Ductable AC, Centralised AC, and Tower AC systems across all companies.",
+    detailedIntro:
+      "Commercial buildings and large spaces demand dependable HVAC care. Cool Care handles servicing, troubleshooting, piping, and maintenance for Cassette, Ductable, Centralised, and Tower AC systems across offices, retail showrooms, hotels, auditoriums, and clinics.",
+    includes: [
+      "Cassette AC servicing, drainage clearing & cooling repair",
+      "Ductable AC maintenance, airflow checks & component repair",
+      "Centralised AC preventive inspection & system maintenance",
+      "Tower AC (floor-standing) cleaning, gas check & troubleshooting",
+      "Multi-brand commercial support for offices, shops & buildings",
+      "Flexible periodic upkeep & commercial AMC coordination",
+    ],
+    localNote:
+      "Supporting Cassette, Ductable, Centralised & Tower AC systems across Technopark, Kazhakkoottam, Thampanoor, Palayam, Pattom, Attingal & Varkala.",
+    whatsappPrompt:
+      "Hi Cool Care, I need service/maintenance for Commercial AC (Cassette / Ductable / Centralised / Tower AC).",
     image: "/images/ac-service-trivandrum-hero.jpg",
     imageAlt:
-      "Commercial air conditioning repair and preventive maintenance in Thiruvananthapuram",
+      "Cassette, Ductable, Centralised and Tower AC commercial maintenance in Thiruvananthapuram by Cool Care",
     iconName: "building",
   },
 ];
@@ -612,6 +671,12 @@ export const HOME_FAQS: FaqItem[] = [
     language: "en",
   },
   {
+    question: "Do you handle AC piping services, AC AMC, and commercial Cassette or Ductable ACs?",
+    answer:
+      "Yes. Cool Care provides AC copper piping (concealed and exposed), Annual Maintenance Contracts (AC AMC), and repair & maintenance for Split, Window, Cassette, Ductable, Centralised, and Tower ACs across all companies.",
+    language: "en",
+  },
+  {
     question: "തിരുവനന്തപുരത്ത് വീട്ടിൽ AC സർവീസും റിപ്പയറും ലഭിക്കുമോ? (Home AC Service in Trivandrum)",
     answer:
       "അതെ. തിരുവനന്തപുരം നഗരത്തിലും സമീപ പ്രദേശങ്ങളിലും (ആറ്റിങ്ങൽ, കഴക്കൂട്ടം, പട്ടം, കവടിയാർ, കരമന, വെഞ്ഞാറമൂട്, വർക്കല, കിളിമാനൂർ) Cool Care വീട്ടിലെത്തി AC റിപ്പയർ, ക്ലീനിംഗ്, ഗ്യാസ് ഫില്ലിംഗ്, ഇൻസ്റ്റാളേഷൻ സേവനങ്ങൾ നൽകുന്നു. ബുക്ക് ചെയ്യാൻ വിളിക്കുകയോ WhatsApp ചെയ്യുകയോ ചെയ്യാം.",
@@ -658,6 +723,16 @@ export const SERVICES_FAQS: FaqItem[] = [
       "Yes. We provide commercial AC servicing, troubleshooting, and maintenance for offices, retail shops, and commercial buildings. Contact us with your location and unit count to discuss your requirements.",
   },
   {
+    question: "Do you offer AC AMC services and AC piping for new buildings?",
+    answer:
+      "Yes. We provide Annual Maintenance Contracts (AC AMC) for residential and commercial setups, as well as concealed and exposed AC copper piping and drain routing during house construction or office renovation.",
+  },
+  {
+    question: "Which AC types and brands do you service?",
+    answer:
+      "Cool Care provides service and maintenance for all companies/brands across Split AC, Window AC, Cassette AC, Ductable AC, Centralised AC, and Tower AC systems.",
+  },
+  {
     question: "Can I check technician availability for Attingal, Varkala, Venjaramoodu, or Killimanoor?",
     answer:
       "Yes. Message us on WhatsApp or call with your exact locality and required AC service, and we will confirm technician availability and scheduling.",
@@ -676,9 +751,9 @@ export const TRUST_STATS = [
     sublabel: "City wards & nearby towns",
   },
   {
-    value: "6 Core",
-    label: "AC Services",
-    sublabel: "Repair, cleaning, gas & shifting",
+    value: "All Brands",
+    label: "All AC Systems",
+    sublabel: "Split, Window, Cassette, Ductable & Tower",
   },
   {
     value: "EN / മ",
@@ -728,19 +803,33 @@ export const LOCAL_SERVICE_HIGHLIGHTS = [
 
 export const AC_TYPES_SUPPORTED = [
   {
-    name: "Split AC Service & Repair",
-    detail: "Indoor coil jet cleaning, drain flush, cooling diagnosis, gas check & wall mounting.",
+    name: "Split AC",
+    detail:
+      "Doorstep repair, deep jet cleaning, gas filling, piping, AMC & installation for all Split & Inverter AC brands.",
   },
   {
-    name: "Window AC Repair & Cleaning",
-    detail: "Filter wash, condenser cleaning, noise troubleshooting & cooling restoration.",
+    name: "Window AC",
+    detail:
+      "Filter wash, cooling coil cleaning, cooling loss repair, installation & shifting for all Window AC units.",
   },
   {
-    name: "Inverter AC Troubleshooting",
-    detail: "Careful fault diagnosis for inverter cooling loss, outdoor fan, sensor & power issues.",
+    name: "Cassette AC",
+    detail:
+      "Ceiling cassette AC deep servicing, drain pump cleaning, gas checking, installation & office AMC support.",
   },
   {
-    name: "Commercial AC Units",
-    detail: "Multi-unit preventive servicing and repair for offices, shops, clinics & commercial spaces.",
+    name: "Ductable AC",
+    detail:
+      "Ductable AC troubleshooting, airflow inspection, copper piping & preventive maintenance for commercial spaces.",
+  },
+  {
+    name: "Centralised AC",
+    detail:
+      "Centralised air conditioning maintenance, periodic servicing, inspection & AMC for commercial buildings.",
+  },
+  {
+    name: "Tower AC",
+    detail:
+      "Floor-standing Tower AC servicing, deep cleaning, refrigerant inspection, repair & installation for halls and shops.",
   },
 ] as const;
