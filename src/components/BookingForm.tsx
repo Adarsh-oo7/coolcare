@@ -51,23 +51,21 @@ export function BookingForm({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-sky-200/90 bg-white/98 shadow-xl shadow-[#123B68]/10">
-      {/* Subtle Light-Blue Top Accent Strip */}
-      <div className="border-b border-sky-100 bg-gradient-to-r from-[#EAF4FF] via-[#F4F9FF] to-[#EAF4FF] px-5 py-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#123B68] shadow-xs ring-1 ring-sky-200/70">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#1FA855]" aria-hidden="true" />
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-slate-900/5">
+      {/* Clean Card Header */}
+      <div className="border-b border-slate-200/80 bg-[#F4F8FC] px-5 py-4 sm:px-6">
+        <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+          <span className="inline-flex items-center gap-1.5 text-[#00449E]">
+            <ShieldCheck className="h-4 w-4 text-[#1FA855]" aria-hidden="true" />
             <span>Doorstep Service Request</span>
           </span>
-          <span className="text-xs font-medium text-slate-600">
-            No upfront payment
-          </span>
+          <span className="text-slate-500">No upfront payment</span>
         </div>
-        <p className="mt-2.5 font-heading text-lg font-bold text-[#123B68] sm:text-xl">
+        <p className="mt-1.5 font-heading text-lg font-bold tracking-tight text-[#0A274D] sm:text-xl">
           Book Your AC Technician
         </p>
         <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
-          Enter your area &amp; AC issue to confirm technician availability.
+          Share your locality &amp; issue for fast WhatsApp confirmation.
         </p>
       </div>
 
@@ -79,38 +77,43 @@ export function BookingForm({
           <div className="min-w-0">
             <label
               htmlFor={compact ? "hero-name" : "book-name"}
-              className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700"
+              className="mb-1.5 block text-xs font-semibold text-slate-700"
             >
-              Your Name
+              Your Name <span className="text-rose-600">*</span>
             </label>
             <input
               id={compact ? "hero-name" : "book-name"}
               type="text"
               required
+              minLength={2}
+              autoComplete="name"
               suppressHydrationWarning
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Arun Nair"
-              className="min-h-[44px] w-full rounded-xl border border-sky-200 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#123B68] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#123B68]/15"
+              className="h-11 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0A4DA3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A4DA3]/15"
             />
           </div>
 
           <div className="min-w-0">
             <label
               htmlFor={compact ? "hero-phone" : "book-phone"}
-              className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700"
+              className="mb-1.5 block text-xs font-semibold text-slate-700"
             >
-              Mobile Number
+              Mobile Number <span className="text-rose-600">*</span>
             </label>
             <input
               id={compact ? "hero-phone" : "book-phone"}
               type="tel"
+              inputMode="tel"
               required
+              minLength={8}
+              autoComplete="tel"
               suppressHydrationWarning
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="e.g. 99475 XXXXX"
-              className="min-h-[44px] w-full rounded-xl border border-sky-200 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#123B68] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#123B68]/15"
+              placeholder="e.g. 99475 05260"
+              className="h-11 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0A4DA3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A4DA3]/15"
             />
           </div>
         </div>
@@ -119,9 +122,9 @@ export function BookingForm({
           <div className="min-w-0">
             <label
               htmlFor={compact ? "hero-location" : "book-location"}
-              className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700"
+              className="mb-1.5 block text-xs font-semibold text-slate-700"
             >
-              Locality / Area
+              Locality / Area <span className="text-rose-600">*</span>
             </label>
             <input
               id={compact ? "hero-location" : "book-location"}
@@ -132,7 +135,7 @@ export function BookingForm({
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="Pattom, Kazhakkoottam, Attingal..."
-              className="min-h-[44px] w-full rounded-xl border border-sky-200 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#123B68] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#123B68]/15"
+              className="h-11 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0A4DA3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A4DA3]/15"
             />
             <datalist id={compact ? "hero-tvm-localities" : "book-tvm-localities"}>
               {CONFIRMED_MAIN_AREAS.map((area) => (
@@ -154,7 +157,7 @@ export function BookingForm({
           <div className="min-w-0">
             <label
               htmlFor={compact ? "hero-service" : "book-service"}
-              className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700"
+              className="mb-1.5 block text-xs font-semibold text-slate-700"
             >
               Service Needed
             </label>
@@ -163,7 +166,7 @@ export function BookingForm({
               suppressHydrationWarning
               value={service}
               onChange={(e) => setService(e.target.value)}
-              className="min-h-[44px] w-full rounded-xl border border-sky-200 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#123B68] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#123B68]/15"
+              className="h-11 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 text-sm text-slate-900 focus:border-[#0A4DA3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A4DA3]/15"
             >
               {SERVICES.map((item) => (
                 <option key={item.id} value={item.shortTitle}>
@@ -177,9 +180,9 @@ export function BookingForm({
         <div>
           <label
             htmlFor={compact ? "hero-details" : "book-details"}
-            className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            className="mb-1.5 block text-xs font-semibold text-slate-700"
           >
-            AC Issue or Unit Type (Optional)
+            AC Issue or Unit Type <span className="font-normal text-slate-400">(Optional)</span>
           </label>
           <input
             id={compact ? "hero-details" : "book-details"}
@@ -188,21 +191,21 @@ export function BookingForm({
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder="e.g. Split AC not cooling, water leaking, 1.5 Ton installation"
-            className="min-h-[44px] w-full rounded-xl border border-sky-200 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#123B68] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#123B68]/15"
+            className="h-11 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0A4DA3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A4DA3]/15"
           />
         </div>
 
         <button
           type="submit"
           suppressHydrationWarning
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#00449E] px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-[#00449E]/20 transition-colors duration-75 hover:bg-[#0A274D] sm:text-base"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#0A4DA3] px-5 text-sm font-semibold text-white shadow-xs transition-colors duration-75 hover:bg-[#0A274D] sm:text-base"
         >
-          <CalendarCheck2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <CalendarCheck2 className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
           <span>Request Technician Visit</span>
         </button>
 
         {submittedUrl && (
-          <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+          <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
             <div>
               WhatsApp booking window prepared. If it didn&apos;t open automatically,{" "}
@@ -219,14 +222,14 @@ export function BookingForm({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-sky-100 pt-3 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
           <span>Prefer calling directly?</span>
           <a
             href={buildCallUrl()}
             onClick={() => trackConversion("phone_click", { label: "form_call_link" })}
-            className="inline-flex items-center gap-1.5 font-bold text-[#123B68] hover:text-[#00449E]"
+            className="inline-flex items-center gap-1.5 font-bold text-[#0A274D] hover:text-[#0A4DA3]"
           >
-            <Phone className="h-3.5 w-3.5 text-[#FF9B37]" aria-hidden="true" />
+            <Phone className="h-3.5 w-3.5 text-[#00449E]" aria-hidden="true" />
             <span>{BUSINESS_CONFIG.phoneDisplay}</span>
           </a>
         </div>

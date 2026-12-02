@@ -47,31 +47,29 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-shadow duration-100 ${
-        scrolled
-          ? "shadow-lg shadow-[#0A4DA3]/20"
-          : "shadow-sm shadow-[#0A4DA3]/15"
+      className={`sticky top-0 z-50 bg-white transition-shadow duration-100 ${
+        scrolled ? "shadow-md shadow-slate-900/10" : "shadow-xs shadow-slate-900/5"
       }`}
     >
-      {/* Crisp Light-Blue Top Service Strip */}
-      <div className="border-b border-sky-300/60 bg-gradient-to-r from-[#D5EAFF] via-[#E4F2FF] to-[#D5EAFF] text-xs text-[#0A274D]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6 lg:px-8">
+      {/* Crisp Utility Info Bar */}
+      <div className="border-b border-slate-200/80 bg-[#F3F7FB] text-xs text-slate-700">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 sm:px-6 lg:px-8">
           <p className="flex min-w-0 items-center gap-1.5 truncate">
             <MapPin
               className="h-3.5 w-3.5 shrink-0 text-[#00449E]"
               aria-hidden="true"
             />
             <span className="truncate">
-              Doorstep AC Repair &amp; Service across{" "}
+              Doorstep AC Service across{" "}
               <strong className="font-semibold text-[#0A274D]">
                 Thiruvananthapuram (Trivandrum)
-              </strong>
-              , Attingal, Kazhakkoottam, Varkala &amp; Nearby Towns
+              </strong>{" "}
+              &amp; Nearby Towns
             </span>
           </p>
-          <div className="hidden shrink-0 items-center gap-4 md:flex">
-            <span className="inline-flex items-center gap-1 text-slate-700">
-              <Clock className="h-3.5 w-3.5 text-[#00449E]" aria-hidden="true" />
+          <div className="hidden shrink-0 items-center gap-5 md:flex">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#0A274D]">
+              <Clock className="h-3.5 w-3.5 text-[#1FA855]" aria-hidden="true" />
               <span>{BUSINESS_CONFIG.operatingHoursLabel}</span>
             </span>
             <a
@@ -79,7 +77,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Follow Cool Care on Instagram (${BUSINESS_CONFIG.instagramHandle})`}
-              className="inline-flex items-center gap-1 font-semibold text-[#0A274D] transition-colors hover:text-[#E1306C]"
+              className="inline-flex items-center gap-1 font-semibold text-[#0A274D] transition-colors duration-75 hover:text-[#00449E]"
             >
               <Instagram className="h-3.5 w-3.5 text-[#E1306C]" aria-hidden="true" />
               <span>{BUSINESS_CONFIG.instagramHandle}</span>
@@ -88,14 +86,15 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Main Seamless Cool Care Brand-Blue Navigation Row (No Logo Box) */}
-      <div className="border-b border-sky-300/30 bg-gradient-to-r from-[#0A4DA3] via-[#125EC0] to-[#0A4DA3]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
-          {/* Pure Transparent Logo — No Background Container */}
+      {/* Main Cool Care Brand-Blue Navigation Bar */}
+      <div className="border-b border-[#083B82] bg-[#0A4DA3]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+          {/* Transparent Logo */}
           <Link
             href="/"
+            prefetch
             onClick={() => setMenuOpen(false)}
-            className="inline-flex shrink-0 items-center py-0.5 transition-opacity duration-150 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7EB16]"
+            className="inline-flex shrink-0 items-center py-0.5 transition-opacity duration-75 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             aria-label="Cool Care Service & Maintenance — AC Service in Thiruvananthapuram Home"
           >
             <Image
@@ -104,24 +103,24 @@ export function Navbar() {
               width={180}
               height={58}
               priority
-              className="h-10 w-auto sm:h-11"
+              className="h-9 w-auto sm:h-10"
             />
           </Link>
 
           {/* Desktop Nav Links — Uniform Button Size */}
           <nav
             aria-label="Main navigation"
-            className="hidden lg:grid lg:grid-flow-col lg:auto-cols-fr lg:gap-1.5"
+            className="hidden lg:grid lg:grid-flow-col lg:auto-cols-fr lg:gap-1"
           >
             {navLinks.map((link) => {
               const active =
                 (link.href === "/" && normalizedPath === "/") ||
                 (link.href === "/ac-services-trivandrum/" &&
                   normalizedPath === "/ac-services-trivandrum/");
-              const classes = `inline-flex h-10 items-center justify-center whitespace-nowrap rounded-xl px-3.5 text-sm font-semibold transition-colors duration-75 ${
+              const classes = `inline-flex h-10 items-center justify-center whitespace-nowrap rounded-lg px-3.5 text-sm font-semibold transition-colors duration-75 ${
                 active
-                  ? "bg-white/20 text-white ring-1 ring-white/30"
-                  : "text-sky-50 hover:bg-white/12 hover:text-white"
+                  ? "bg-white/18 text-white ring-1 ring-white/30"
+                  : "text-sky-100 hover:bg-white/10 hover:text-white"
               }`;
 
               return link.href.startsWith("#") ? (
@@ -143,11 +142,11 @@ export function Navbar() {
               trackingLabel="header_call"
               variant="light"
               size="sm"
-              className="h-10 w-full px-3.5"
+              className="h-10 w-full rounded-lg px-3.5"
             />
             <a
               href={bookHref}
-              className="inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-xl bg-white px-3.5 text-sm font-bold text-[#0A4DA3] shadow-xs transition-colors duration-75 hover:bg-[#EAF4FF]"
+              className="inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-lg bg-white px-3.5 text-sm font-bold text-[#0A4DA3] shadow-2xs transition-colors duration-75 hover:bg-[#EAF4FF]"
             >
               Book Service
             </a>
@@ -159,16 +158,16 @@ export function Navbar() {
               href={buildCallUrl()}
               onClick={() => trackConversion("phone_click", { label: "header_mobile_call" })}
               aria-label={`Call Cool Care at ${BUSINESS_CONFIG.phoneDisplay}`}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-3 text-xs font-bold text-[#0A4DA3] shadow-xs md:hidden"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-bold text-[#0A4DA3] md:hidden"
             >
               <Phone className="h-3.5 w-3.5 text-[#0A4DA3]" aria-hidden="true" />
-              <span>Call</span>
+              <span>Call Now</span>
             </a>
             <button
               type="button"
               suppressHydrationWarning
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/15 text-white backdrop-blur-xs transition-colors hover:bg-white/25"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white transition-colors duration-75 hover:bg-white/20"
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               aria-label="Toggle navigation menu"
@@ -184,7 +183,7 @@ export function Navbar() {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="border-b border-sky-200 bg-gradient-to-b from-[#EAF4FF] to-[#DCEEFF] px-4 pb-5 pt-3 shadow-lg lg:hidden"
+          className="border-b border-slate-200 bg-white px-4 pb-5 pt-3 shadow-lg lg:hidden"
         >
           <ul className="space-y-1">
             {navLinks.map((link) => {
@@ -192,10 +191,10 @@ export function Navbar() {
                 (link.href === "/" && normalizedPath === "/") ||
                 (link.href === "/ac-services-trivandrum/" &&
                   normalizedPath === "/ac-services-trivandrum/");
-              const classes = `flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-base font-semibold transition-colors duration-75 ${
+              const classes = `flex min-h-[44px] items-center rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors duration-75 ${
                 active
-                  ? "bg-white text-[#00449E] shadow-2xs"
-                  : "text-[#123B68] hover:bg-white/70 hover:text-[#00449E]"
+                  ? "bg-[#EAF4FF] text-[#00449E]"
+                  : "text-[#0A274D] hover:bg-slate-50 hover:text-[#00449E]"
               }`;
               return (
                 <li key={link.label}>
@@ -221,7 +220,7 @@ export function Navbar() {
               );
             })}
           </ul>
-          <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-sky-200 pt-4 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-slate-200 pt-4 sm:grid-cols-2">
             <CallButton
               label={`Call ${BUSINESS_CONFIG.phoneDisplay}`}
               trackingLabel="mobile_menu_call"
@@ -242,7 +241,7 @@ export function Navbar() {
               href={BUSINESS_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#123B68] hover:text-[#E1306C]"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#0A274D] hover:text-[#00449E]"
             >
               <Instagram className="h-3.5 w-3.5 text-[#E1306C]" aria-hidden="true" />
               <span>Follow {BUSINESS_CONFIG.instagramHandle} on Instagram</span>

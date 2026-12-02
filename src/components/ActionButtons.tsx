@@ -29,7 +29,7 @@ export function CallButton({
     softBlue:
       "bg-[#EAF4FF] text-[#123B68] border border-sky-200 hover:bg-[#D8ECFF] shadow-xs",
     light:
-      "bg-white/15 text-white border border-white/25 hover:bg-white/25 backdrop-blur-sm",
+      "bg-white/15 text-white border border-white/30 hover:bg-white/25",
   }[variant];
 
   const sizeClasses = {

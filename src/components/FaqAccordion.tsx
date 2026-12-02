@@ -39,10 +39,10 @@ export function FaqAccordion({
               suppressHydrationWarning
               aria-pressed={filter === tab.key}
               onClick={() => setFilter(tab.key as "all" | "en" | "ml")}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+              className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors duration-75 sm:text-sm ${
                 filter === tab.key
-                  ? "bg-[#123B68] text-white shadow-sm"
-                  : "border border-slate-200 bg-white text-slate-700 hover:bg-[#EAF4FF] hover:text-[#123B68]"
+                  ? "bg-[#0A274D] text-white"
+                  : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0A274D]"
               }`}
             >
               {tab.label}
@@ -51,20 +51,20 @@ export function FaqAccordion({
         </div>
       )}
 
-      <div className="space-y-3">
+      <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {visibleItems.map((faq, index) => (
           <details
             key={faq.question}
             open={index === 0}
-            className="group rounded-2xl border border-sky-200/80 bg-white/95 px-5 py-4 shadow-xs transition-colors open:border-[#00449E]/40 open:bg-white"
+            className="group px-5 py-4 transition-colors open:bg-[#F8FBFF]"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-[#123B68]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-[#0A274D] sm:text-base">
               <span>{faq.question}</span>
-              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EAF4FF] text-[#123B68] transition-transform group-open:rotate-180">
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0A274D] transition-transform duration-150 group-open:rotate-180 group-open:bg-[#EAF4FF] group-open:text-[#0A4DA3]">
                 <ChevronDown className="h-4 w-4" aria-hidden="true" />
               </span>
             </summary>
-            <p className="mt-3 pr-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+            <p className="mt-2.5 pr-6 text-sm leading-relaxed text-slate-600">
               {faq.answer}
             </p>
           </details>

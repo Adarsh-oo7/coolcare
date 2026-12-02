@@ -12,7 +12,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#125EC0]/40 bg-gradient-to-b from-[#0A274D] to-[#071D3B] pb-24 text-sky-100/90 md:pb-10">
+    <footer className="border-t border-[#123B68] bg-[#0A274D] pb-24 text-sky-100/90 md:pb-10">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand Column */}
