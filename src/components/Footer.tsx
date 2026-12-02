@@ -6,7 +6,7 @@ import {
   buildCallUrl,
   buildWhatsAppUrl,
 } from "@/config/business";
-import { CONFIRMED_MAIN_AREAS, SERVICES } from "@/data/seo-data";
+import { SERVICES } from "@/data/seo-data";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -33,8 +33,9 @@ export function Footer() {
             </Link>
             <p className="mt-3.5 max-w-sm text-sm leading-relaxed text-sky-100/80">
               Trusted by {BUSINESS_CONFIG.clientsServed} homes &amp; businesses across
-              Thiruvananthapuram. 24/7 doorstep AC repair, deep cleaning, gas filling,
-              copper piping, installation, shifting &amp; AMC for all AC brands.
+              all of Thiruvananthapuram district. 24/7 doorstep AC repair, deep cleaning,
+              gas filling, copper piping, installation, shifting &amp; AMC for all AC
+              brands.
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
               <Clock className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
@@ -65,10 +66,19 @@ export function Footer() {
           {/* Confirmed Service Locations */}
           <div className="lg:col-span-2">
             <h2 className="text-sm font-bold uppercase tracking-wider text-white">
-              Key Areas
+              District Hubs
             </h2>
             <ul className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-sky-100/80 sm:grid-cols-1">
-              {CONFIRMED_MAIN_AREAS.slice(0, 8).map((area) => (
+              {[
+                "Trivandrum City",
+                "Kazhakkoottam",
+                "Pattom & Kowdiar",
+                "Attingal & Varkala",
+                "Nedumangad",
+                "Kattakada",
+                "Neyyattinkara",
+                "Parassala & Kovalam",
+              ].map((area) => (
                 <li key={area} className="truncate">
                   {area}
                 </li>
@@ -79,7 +89,7 @@ export function Footer() {
               prefetch
               className="mt-3.5 inline-block text-xs font-bold text-[#00D8F5] transition-colors duration-75 hover:text-white"
             >
-              All 100+ localities &rarr;
+              All 200+ district places &rarr;
             </Link>
           </div>
 

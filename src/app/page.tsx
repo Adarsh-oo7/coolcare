@@ -62,6 +62,13 @@ export const metadata: Metadata = {
     "AC service Kazhakkoottam",
     "AC repair Pattom",
     "AC service Varkala",
+    "AC repair Neyyattinkara",
+    "AC service Nedumangad",
+    "AC repair Kattakada",
+    "AC service Balaramapuram",
+    "AC repair Kovalam",
+    "AC service Parassala",
+    "AC service Thiruvananthapuram district",
     "വീട്ടിൽ AC സർവീസ്",
     "എസി റിപ്പയർ തിരുവനന്തപുരം",
   ],
@@ -134,7 +141,7 @@ export default function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[#0A4DA3]">
                   <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Thiruvananthapuram &amp; Nearby Towns</span>
+                  <span>All Thiruvananthapuram District</span>
                 </span>
               </div>
 
@@ -145,9 +152,9 @@ export default function HomePage() {
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base lg:text-[17px]">
                 Reliable 24/7 AC repair, deep cleaning, gas filling, copper piping,
-                installation &amp; AMC across Thiruvananthapuram (Trivandrum) — trusted
-                by {BUSINESS_CONFIG.clientsServed} homes and businesses for all AC
-                brands.
+                installation &amp; AMC across all places in Thiruvananthapuram
+                (Trivandrum) district — trusted by {BUSINESS_CONFIG.clientsServed} homes
+                and businesses for all AC brands.
               </p>
 
               {/* Prominent Primary Actions */}
@@ -495,14 +502,14 @@ export default function HomePage() {
                 Service Coverage
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
-                Serving Thiruvananthapuram &amp; Nearby Towns 24/7
+                Serving All Places Across Thiruvananthapuram District 24/7
               </h2>
               <p className="mt-2 text-sm text-slate-600 sm:text-base">
-                Doorstep coverage across{" "}
+                Complete district-wide doorstep coverage across{" "}
                 <strong className="font-semibold text-[#0A274D]">
                   {CONFIRMED_MAIN_AREAS.slice(1).join(", ")}
                 </strong>{" "}
-                and 100+ residential wards.
+                and 200+ wards, towns, and panchayats across all 6 taluks.
               </p>
             </div>
             <Link
@@ -510,12 +517,12 @@ export default function HomePage() {
               prefetch
               className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg bg-[#0A274D] px-5 text-sm font-semibold text-white transition-colors duration-75 hover:bg-[#0A4DA3]"
             >
-              <span>Search All 100+ Localities</span>
+              <span>Search All 200+ Places</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {COVERAGE_TABLE_ROWS.map((row) => (
               <Link
                 key={row.zone}
@@ -729,7 +736,7 @@ export default function HomePage() {
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-[#F8FBFF] px-4 py-3 text-xs text-slate-700">
                   <span className="font-medium">
-                    Service Area: Thiruvananthapuram &amp; Nearby Towns (24/7)
+                    Service Area: All Thiruvananthapuram District (24/7)
                   </span>
                   <Link
                     href="/ac-services-trivandrum/"

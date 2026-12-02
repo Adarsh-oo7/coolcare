@@ -59,6 +59,13 @@ export const metadata: Metadata = {
     "AC installation and uninstallation Trivandrum",
     "AC shifting Trivandrum",
     "All brand AC service Trivandrum",
+    "AC service Thiruvananthapuram district",
+    "AC repair Neyyattinkara",
+    "AC service Nedumangad",
+    "AC repair Kattakada",
+    "AC service Balaramapuram",
+    "AC repair Kovalam",
+    "AC service Parassala",
     "AC not cooling repair",
     "AC water leakage repair",
   ],
@@ -436,12 +443,13 @@ export default function AcServicesTrivandrumPage() {
               Service-Area Coverage
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl lg:text-4xl">
-              AC Service Areas in Thiruvananthapuram &amp; Nearby Towns
+              AC Service Areas Across All of Thiruvananthapuram District
             </h2>
             <p className="mt-3 text-sm text-slate-600 sm:text-base">
-              Review our city zones and extended service towns below. We cover
-              Thiruvananthapuram municipal localities alongside Attingal, Venjaramoodu,
-              Varkala, and Killimanoor.
+              We provide 24/7 doorstep AC repair, servicing, installation, piping, and
+              AMC across every city ward, municipality, and panchayat in all 6 taluks of
+              Thiruvananthapuram district—from Varkala, Attingal &amp; Kazhakkoottam to
+              Nedumangad, Kattakada, Neyyattinkara, Kovalam &amp; Parassala.
             </p>
           </div>
 

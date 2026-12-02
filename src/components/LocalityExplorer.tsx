@@ -55,7 +55,7 @@ export function LocalityExplorer({
       {/* Instant Area Availability Search */}
       <div className="mx-auto mb-8 max-w-xl">
         <label htmlFor="locality-search" className="sr-only">
-          Search your Thiruvananthapuram locality or nearby town
+          Search any place in Thiruvananthapuram district
         </label>
         <div className="relative">
           <Search
@@ -68,7 +68,7 @@ export function LocalityExplorer({
             suppressHydrationWarning
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search your area (e.g. Pattom, Kazhakkoottam, Attingal, Varkala...)"
+            placeholder="Search any place in Thiruvananthapuram district (Pattom, Neyyattinkara, Kattakada, Attingal, Varkala...)"
             className="h-12 w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-10 text-sm text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-[#0A4DA3] focus:outline-none focus:ring-2 focus:ring-[#0A4DA3]/15"
           />
           {query && (
@@ -223,10 +223,11 @@ export function LocalityExplorer({
       )}
 
       <p className="mt-6 text-center text-sm text-slate-600">
-        Technician scheduling for extended towns depends on daily route availability.{" "}
+        We cover every city ward, town, and residential junction across all 6 taluks of
+        Thiruvananthapuram district.{" "}
         <a
           href={buildWhatsAppUrl(
-            "Hi Cool Care, please confirm AC technician availability in my locality."
+            "Hi Cool Care, please confirm AC technician availability in my locality in Thiruvananthapuram district."
           )}
           target="_blank"
           rel="noopener noreferrer"

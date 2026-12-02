@@ -13,7 +13,18 @@ export function buildHvacBusinessSchema() {
     !BUSINESS_CONFIG.googleBusinessProfileUrl.includes("/maps/search/");
 
   const areaNames = Array.from(
-    new Set([...CONFIRMED_MAIN_AREAS, "Trivandrum", "Technopark"])
+    new Set([
+      "Thiruvananthapuram District",
+      ...CONFIRMED_MAIN_AREAS,
+      "Trivandrum",
+      "Technopark",
+      "Chirayinkeezhu",
+      "Pothencode",
+      "Peyad",
+      "Malayinkeezhu",
+      "Poovar",
+      "Vizhinjam",
+    ])
   );
 
   const sameAsLinks = [
@@ -87,8 +98,8 @@ export function buildHvacBusinessSchema() {
             "@id": `${BUSINESS_CONFIG.siteUrl}/#hvac-business`,
           },
           areaServed: {
-            "@type": "City",
-            name: "Thiruvananthapuram",
+            "@type": "AdministrativeArea",
+            name: "Thiruvananthapuram District, Kerala, India",
           },
         },
       })),

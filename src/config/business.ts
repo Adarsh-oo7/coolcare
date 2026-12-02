@@ -25,7 +25,7 @@ export const BUSINESS_CONFIG = {
   alternateCityName: "Trivandrum",
   state: "Kerala",
   country: "IN",
-  serviceAreaLabel: "Thiruvananthapuram (Trivandrum) & Nearby Towns",
+  serviceAreaLabel: "All Thiruvananthapuram District (Trivandrum), Kerala",
 
   // 24/7 service availability (matches Cool Care 24-Hour Service coverage)
   operatingHoursLabel: "24/7 Available • Emergency & Doorstep AC Support",
@@ -60,7 +60,7 @@ export const BUSINESS_CONFIG = {
 
   // Default pre-filled WhatsApp booking message
   defaultWhatsappMessage:
-    "Hi Cool Care, I would like to book an AC service in Thiruvananthapuram. Please share technician availability.",
+    "Hi Cool Care, I would like to book an AC service in Thiruvananthapuram district. Please share technician availability.",
 } as const;
 
 export function buildWhatsAppUrl(customMessage?: string): string {

@@ -134,7 +134,7 @@ export function BookingForm({
               list={compact ? "hero-tvm-localities" : "book-tvm-localities"}
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              placeholder="Pattom, Kazhakkoottam, Attingal..."
+              placeholder="Pattom, Kazhakkoottam, Neyyattinkara, Attingal..."
               className="h-11 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0A4DA3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A4DA3]/15"
             />
             <datalist id={compact ? "hero-tvm-localities" : "book-tvm-localities"}>
@@ -151,6 +151,13 @@ export function BookingForm({
               <option value="Thampanoor" />
               <option value="Palayam" />
               <option value="Nemom" />
+              <option value="Peyad" />
+              <option value="Malayinkeezhu" />
+              <option value="Pothencode" />
+              <option value="Vizhinjam" />
+              <option value="Poovar" />
+              <option value="Vithura" />
+              <option value="Palode" />
             </datalist>
           </div>
 
