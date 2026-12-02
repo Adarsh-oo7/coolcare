@@ -141,7 +141,7 @@ export default function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[#0A4DA3]">
                   <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>All Thiruvananthapuram District</span>
+                  <span>All Locations in Thiruvananthapuram District</span>
                 </span>
               </div>
 
@@ -152,7 +152,7 @@ export default function HomePage() {
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base lg:text-[17px]">
                 Reliable 24/7 AC repair, deep cleaning, gas filling, copper piping,
-                installation &amp; AMC across all places in Thiruvananthapuram
+                installation &amp; AMC across all locations in Thiruvananthapuram
                 (Trivandrum) district — trusted by {BUSINESS_CONFIG.clientsServed} homes
                 and businesses for all AC brands.
               </p>
@@ -502,7 +502,7 @@ export default function HomePage() {
                 Service Coverage
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
-                Serving All Places Across Thiruvananthapuram District 24/7
+                AC Service Across All Locations in Thiruvananthapuram District
               </h2>
               <p className="mt-2 text-sm text-slate-600 sm:text-base">
                 Complete district-wide doorstep coverage across{" "}
@@ -736,7 +736,7 @@ export default function HomePage() {
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-[#F8FBFF] px-4 py-3 text-xs text-slate-700">
                   <span className="font-medium">
-                    Service Area: All Thiruvananthapuram District (24/7)
+                    Service Area: All Locations in Thiruvananthapuram District (24/7)
                   </span>
                   <Link
                     href="/ac-services-trivandrum/"

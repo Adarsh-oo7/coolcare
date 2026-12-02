@@ -443,7 +443,7 @@ export default function AcServicesTrivandrumPage() {
               Service-Area Coverage
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl lg:text-4xl">
-              AC Service Areas Across All of Thiruvananthapuram District
+              AC Service Across All Locations in Thiruvananthapuram District
             </h2>
             <p className="mt-3 text-sm text-slate-600 sm:text-base">
               We provide 24/7 doorstep AC repair, servicing, installation, piping, and

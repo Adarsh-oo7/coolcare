@@ -25,7 +25,7 @@ export const BUSINESS_CONFIG = {
   alternateCityName: "Trivandrum",
   state: "Kerala",
   country: "IN",
-  serviceAreaLabel: "All Thiruvananthapuram District (Trivandrum), Kerala",
+  serviceAreaLabel: "All Locations in Thiruvananthapuram District, Kerala",
 
   // 24/7 service availability (matches Cool Care 24-Hour Service coverage)
   operatingHoursLabel: "24/7 Available • Emergency & Doorstep AC Support",

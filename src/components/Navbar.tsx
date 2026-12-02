@@ -62,7 +62,7 @@ export function Navbar() {
             <span className="truncate">
               Doorstep AC Service across{" "}
               <strong className="font-semibold text-[#0A274D]">
-                All Thiruvananthapuram (Trivandrum) District
+                All Locations in Thiruvananthapuram District
               </strong>
             </span>
           </p>
