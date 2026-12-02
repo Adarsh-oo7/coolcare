@@ -15,14 +15,15 @@ import {
   Wrench,
   Sparkles,
   Users,
+  Clock,
 } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
 import {
-  AC_TYPES_SUPPORTED,
   CONFIRMED_MAIN_AREAS,
+  COVERAGE_TABLE_ROWS,
   CUSTOMER_INTENTS,
   HOME_FAQS,
-  LOCAL_SERVICE_HIGHLIGHTS,
+  SERVICE_PROCESS_STEPS,
   SERVICES,
   TRUST_STATS,
   WHY_CHOOSE_POINTS,
@@ -30,14 +31,13 @@ import {
 import { buildFaqSchema, buildVideoSchema, buildWebPageSchema } from "@/lib/schema";
 import { CallButton, WhatsAppButton } from "@/components/ActionButtons";
 import { BookingForm } from "@/components/BookingForm";
-import { LocalityExplorer } from "@/components/LocalityExplorer";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { VideoShowcase } from "@/components/VideoShowcase";
+import { QuickRepairChecklist } from "@/components/QuickRepairChecklist";
 
-const HOME_TITLE = "AC Service & Repair in Trivandrum | 5,000+ Clients | Cool Care";
-const HOME_DESCRIPTION =
-  "Trusted by 5,000+ clients in Thiruvananthapuram. AC repair, installation, uninstallation, AC piping, gas filling & AC AMC for Split, Window, Cassette, Ductable, Centralised & Tower AC (all companies). Call +91 99475 05260.";
+const HOME_TITLE = "AC Service & Repair Trivandrum | 5,000+ Clients | Cool Care";
+const HOME_DESCRIPTION = `5,000+ clients in Thiruvananthapuram. Warranty-backed AC repair, cleaning, gas filling, piping, installation & AMC. Call ${BUSINESS_CONFIG.phoneDisplay}.`;
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     "AC repair in Trivandrum",
     "AC service centre Thiruvananthapuram",
     "AC home service Trivandrum",
+    "Inverter AC repair Trivandrum",
     "AC piping services Trivandrum",
     "AC AMC services Trivandrum",
     "AC gas filling Trivandrum",
@@ -71,6 +72,10 @@ export const metadata: Metadata = {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     url: `${BUSINESS_CONFIG.siteUrl}/`,
+  },
+  twitter: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
   },
 };
 
@@ -98,9 +103,9 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
       />
 
-      {/* 1. HERO SECTION — Full Light-Blue Theme with Clearly Visible Subtle HVAC Background */}
+      {/* 1. HERO SECTION — Full Light-Blue Theme with Clearly Visible HVAC Background */}
       <section className="relative overflow-hidden border-b border-sky-200/90 bg-[#E6F3FF]">
-        {/* Subtle Full-Bleed Background Photograph (Upper-Right Focal Framing) */}
+        {/* Full-Bleed Background Photograph (Upper-Right Focal Framing) */}
         <div aria-hidden="true" className="absolute inset-0">
           <Image
             src="/images/ac-service-trivandrum-hero.jpg"
@@ -108,24 +113,28 @@ export default function HomePage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[75%_18%] opacity-40 sm:opacity-45"
+            className="object-cover object-[75%_18%] opacity-75 sm:opacity-85"
           />
-          {/* Balanced Light-Blue Translucent Gradient so the Photo Shines Through Clearly */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#EAF5FF]/90 via-[#E4F2FF]/78 to-[#CFE7FF]/58" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#EAF4FF]/92 via-transparent to-[#E5F2FF]/55" />
+          {/* Directional Light-Blue Scrim: Readable Left Text, Clear Photo on Right */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#EAF5FF]/88 via-[#E4F2FF]/64 to-[#CFE7FF]/28" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#EAF4FF]/65 via-transparent to-[#E5F2FF]/25" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Hero Left Column */}
             <div className="min-w-0 lg:col-span-7">
               {/* Top Credibility Pills */}
               <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/90 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-[#15803D] shadow-2xs">
+                  <Clock className="h-3.5 w-3.5 shrink-0 text-[#1FA855]" aria-hidden="true" />
+                  <span>24/7 Available</span>
+                </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/80 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-[#00449E] shadow-2xs">
                   <Users className="h-3.5 w-3.5 shrink-0 text-[#1FA855]" aria-hidden="true" />
                   <span>{BUSINESS_CONFIG.clientsServed} Clients Served</span>
                 </span>
-                <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-sky-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#123B68] shadow-2xs">
+                <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-sky-200 bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#123B68] shadow-2xs">
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-[#00449E]" aria-hidden="true" />
                   <span className="truncate">
                     Thiruvananthapuram (Trivandrum) &amp; Nearby Towns
@@ -133,9 +142,9 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-[#0A274D] sm:mt-5 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-                AC Repair &amp; Service in Thiruvananthapuram –{" "}
-                <span className="text-[#00449E]">Reliable Home AC Service</span>
+              <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-[#0A274D] sm:mt-5 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.14]">
+                AC Repair &amp; Service in Thiruvananthapuram (Trivandrum) –{" "}
+                <span className="text-[#00449E]">24/7 Reliable AC Care</span>
               </h1>
 
               <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-800 sm:mt-4 sm:text-base lg:text-lg">
@@ -143,43 +152,43 @@ export default function HomePage() {
                 <strong className="font-bold text-[#0A274D]">
                   {BUSINESS_CONFIG.clientsServed} residential &amp; commercial clients
                 </strong>{" "}
-                across Trivandrum. Cool Care provides{" "}
+                across Trivandrum. Cool Care provides 24/7 doorstep{" "}
                 <strong className="font-semibold text-[#0A274D]">
-                  AC repair, installation, uninstallation, AC piping, gas filling &amp;
-                  AC AMC services
+                  AC repair, deep cleaning, installation, uninstallation, AC copper piping,
+                  R32/R410A/R22 gas filling &amp; AC AMC services
                 </strong>{" "}
-                for Split, Window, Cassette, Ductable, Centralised &amp; Tower ACs across{" "}
+                with warranty support across{" "}
                 <strong className="font-semibold text-[#0A274D]">all companies</strong>.
               </p>
 
-              {/* Hero CTAs */}
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              {/* Hero CTAs — Equal-Size Responsive Buttons */}
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:max-w-[560px] sm:grid-cols-2">
                 <WhatsAppButton
                   label="Book AC Service on WhatsApp"
                   trackingLabel="hero_whatsapp"
                   size="lg"
-                  className="w-full sm:w-auto"
+                  className="w-full"
                 />
                 <CallButton
                   label={`Call ${BUSINESS_CONFIG.phoneDisplay}`}
                   trackingLabel="hero_call"
                   variant="primary"
                   size="lg"
-                  className="w-full sm:w-auto"
+                  className="w-full"
                 />
               </div>
 
               {/* Clean Trust Highlights Grid */}
               <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {[
-                  "5,000+ Clients Served Across Trivandrum",
-                  "Service & Maintenance for All Companies",
+                  "24/7 Emergency & Doorstep AC Support",
+                  "Warranty-Backed Service for All Companies",
                   "Split, Window, Cassette, Ductable & Tower AC",
                   "AC Piping, Gas Filling & AMC Specialists",
                 ].map((point) => (
                   <div
                     key={point}
-                    className="flex items-center gap-2.5 rounded-xl border border-sky-200/90 bg-white/92 px-3.5 py-2.5 text-xs font-semibold text-[#123B68] shadow-2xs backdrop-blur-xs sm:text-sm"
+                    className="flex items-center gap-2.5 rounded-xl border border-sky-200/90 bg-white/95 px-3.5 py-2.5 text-xs font-semibold text-[#123B68] shadow-2xs sm:text-sm"
                   >
                     <CheckCircle2
                       className="h-4 w-4 shrink-0 text-[#1FA855]"
@@ -189,52 +198,13 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
-
-              {/* Full-Frame 16:9 Featured Visual Showcase (Zero Head/AC Cropping!) */}
-              <div className="mt-6 overflow-hidden rounded-2xl border border-sky-200 bg-white p-2.5 shadow-md shadow-[#123B68]/10">
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#EAF4FF]">
-                  <Image
-                    src="/images/ac-service-trivandrum-hero.jpg"
-                    alt="Cool Care technician inspecting a wall-mounted split air conditioner in a Thiruvananthapuram home"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 56vw"
-                    className="object-cover object-top"
-                  />
-                  {/* Subtle Bottom Caption Badge */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A274D]/85 via-[#0A274D]/35 to-transparent px-3.5 pb-3 pt-8 sm:px-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#00449E] shadow-xs sm:text-xs">
-                        <ShieldCheck className="h-3.5 w-3.5 text-[#1FA855]" aria-hidden="true" />
-                        <span>5,000+ Clients Served</span>
-                      </span>
-                      <span className="text-[11px] font-medium text-white sm:text-xs">
-                        Doorstep Home &amp; Commercial AC Service
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="px-1.5 pb-1 pt-3">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#00449E]">
-                    Residential &amp; Commercial HVAC Care
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                    Serving city wards &amp; nearby towns including{" "}
-                    <strong className="font-semibold text-[#123B68]">
-                      Kazhakkoottam, Pattom, Kowdiar, Karamana, Attingal, Venjaramoodu,
-                      Varkala &amp; Killimanoor
-                    </strong>
-                    .
-                  </p>
-                </div>
-              </div>
             </div>
 
-            {/* Hero Right Column: Booking Card + Trust Stats */}
-            <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-28">
+            {/* Hero Right Column: Booking Card */}
+            <div id="book-service" className="min-w-0 lg:col-span-5">
               <BookingForm compact />
               <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs font-medium text-slate-700">
-                <span>5,000+ Satisfied Clients</span>
+                <span>24/7 Available</span>
                 <span aria-hidden="true" className="text-sky-500">
                   •
                 </span>
@@ -243,7 +213,7 @@ export default function HomePage() {
                   •
                 </span>
                 <Link
-                  href="/ac-services-trivandrum"
+                  href="/ac-services-trivandrum/"
                   className="font-bold text-[#00449E] underline decoration-[#FF9B37] decoration-2 underline-offset-4 hover:text-[#123B68]"
                 >
                   Explore All Services &rarr;
@@ -257,7 +227,7 @@ export default function HomePage() {
             {TRUST_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-sky-200/90 bg-white/92 p-4 text-center shadow-xs backdrop-blur-xs sm:p-5"
+                className="rounded-2xl border border-sky-200/90 bg-white/95 p-4 text-center shadow-xs sm:p-5"
               >
                 <p className="font-heading text-2xl font-extrabold text-[#00449E] sm:text-3xl">
                   {stat.value}
@@ -325,130 +295,72 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+
+          <QuickRepairChecklist className="mt-6" />
         </div>
       </section>
 
-      {/* 3. MAIN AC SERVICES OVERVIEW WITH PERFECTLY FRAMED 4:3 PHOTOS */}
+      {/* 3. SERVICES AT A GLANCE (Links to Full Specs on Page 2) */}
       <section
         id="services"
-        className="bg-gradient-to-b from-[#EAF4FF] via-[#E5F2FF] to-[#EAF4FF] py-14 sm:py-20"
+        className="bg-gradient-to-b from-[#EAF4FF] via-[#F2F8FF] to-[#EAF4FF] py-12 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00449E] ring-1 ring-sky-200/80">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Complete AC Solutions</span>
-            </span>
-            <h2 className="mt-3 text-2xl font-extrabold text-[#0A274D] sm:text-3xl lg:text-4xl">
-              Our AC Repair &amp; Servicing Solutions in Trivandrum
-            </h2>
-            <p className="mt-3 text-sm text-slate-700 sm:text-base">
-              Whether your AC is not cooling, leaking water, due for split AC deep
-              cleaning, or needs safe installation and shifting, Cool Care brings
-              5,000+ jobs of hands-on residential and commercial experience.
-            </p>
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00449E] ring-1 ring-sky-200/80">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Complete AC Solutions</span>
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl lg:text-4xl">
+                Our AC Repair &amp; Servicing Solutions in Trivandrum
+              </h2>
+            </div>
+            <Link
+              href="/ac-services-trivandrum/"
+              prefetch
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-[#00449E] hover:text-[#0A274D]"
+            >
+              <span>Full service details &amp; brands</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((service) => (
-              <article
+              <Link
                 key={service.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-sky-200/80 bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-lg hover:shadow-[#123B68]/10"
+                href={`/ac-services-trivandrum/#${service.id}`}
+                prefetch
+                className="group flex flex-col justify-between rounded-2xl border border-sky-200/80 bg-white p-5 shadow-xs transition-colors duration-75 hover:border-[#00449E]/50 hover:bg-[#F9FCFF]"
               >
-                {/* Perfectly Framed 4:3 Photo (Zero Cut-off Heads or AC Units) */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAF4FF]">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#00449E] ring-1 ring-sky-200/60">
-                      <ServiceIcon name={service.iconName} className="h-4.5 w-4.5" />
-                    </div>
-                    <h3 className="text-base font-bold text-[#0A274D]">
-                      {service.shortTitle}
-                    </h3>
+                <div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#00449E] ring-1 ring-sky-200/60">
+                    <ServiceIcon name={service.iconName} className="h-5 w-5" />
                   </div>
-
-                  <p className="mt-3 flex-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  <h3 className="mt-3.5 text-base font-bold text-[#0A274D] group-hover:text-[#00449E]">
+                    {service.shortTitle}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                     {service.summary}
                   </p>
-
-                  <p className="mt-3 rounded-lg bg-[#F0F7FF] px-3 py-2 text-[11px] font-medium text-[#123B68] sm:text-xs">
-                    {service.localNote}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sky-100 pt-3.5">
-                    <Link
-                      href={`/ac-services-trivandrum/#${service.id}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#123B68] hover:text-[#00449E] sm:text-sm"
-                    >
-                      <span>Details</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                    <WhatsAppButton
-                      label="Book Now"
-                      message={service.whatsappPrompt}
-                      trackingLabel={`home_service_${service.id}`}
-                      service={service.shortTitle}
-                      variant="subtle"
-                      size="sm"
-                    />
-                  </div>
                 </div>
-              </article>
+
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#00449E]">
+                  <span>View {service.shortTitle}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
             ))}
           </div>
 
-          {/* All AC Types & All Companies Serviced Showcase */}
-          <div className="mt-10 rounded-3xl border border-sky-200/90 bg-white/95 p-6 shadow-sm sm:p-8">
-            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-              <div>
-                <span className="inline-flex items-center rounded-full bg-[#EAF4FF] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#00449E]">
-                  Service &amp; Maintenance for All Companies
-                </span>
-                <h3 className="mt-2 text-lg font-extrabold text-[#0A274D] sm:text-2xl">
-                  All AC Types Serviced Across Thiruvananthapuram
-                </h3>
-              </div>
-              <Link
-                href="/ac-services-trivandrum/"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#00449E] hover:text-[#0A274D]"
-              >
-                <span>View complete service guide</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {AC_TYPES_SUPPORTED.map((unit) => (
-                <div
-                  key={unit.name}
-                  className="rounded-2xl border border-sky-100 bg-[#F4F9FF] p-4"
-                >
-                  <p className="flex items-center gap-2 text-sm font-bold text-[#0A274D]">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1FA855]" aria-hidden="true" />
-                    <span>{unit.name}</span>
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    {unit.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-10 text-center">
+          <div className="mt-9 text-center">
             <Link
-              href="/ac-services-trivandrum"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#123B68] px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-[#123B68]/20 transition-colors hover:bg-[#0A274D] sm:w-auto sm:text-base"
+              href="/ac-services-trivandrum/"
+              prefetch
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#123B68] px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-[#123B68]/20 transition-colors duration-75 hover:bg-[#0A274D] sm:w-auto sm:text-base"
             >
-              <span>Explore Full AC Services, Troubleshooting &amp; Areas</span>
+              <span>Explore Full Service Guide, Brands &amp; Areas</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
@@ -459,50 +371,46 @@ export default function HomePage() {
       <VideoShowcase />
 
       {/* 4. WHY CHOOSE COOL CARE + REAL-WORK PHOTO SHOWCASE */}
-      <section className="bg-cooling-dots border-y border-sky-200/80 bg-[#DCEEFF] py-14 sm:py-20">
+      <section className="border-y border-sky-200/80 bg-[#F4F9FF] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="min-w-0 lg:col-span-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#123B68] shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#123B68]">
                 <ShieldCheck className="h-4 w-4 text-[#FF9B37]" aria-hidden="true" />
                 <span>Why 5,000+ Clients Choose Cool Care</span>
               </span>
-              <h2 className="mt-3 text-2xl font-extrabold text-[#0A274D] sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
                 Honest Diagnosis &amp; Dependable Local AC Service
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
                 When your AC stops cooling in Kerala&apos;s heat, you want clear answers
                 and lasting workmanship—not guesswork or hidden charges. Having served
-                over <strong className="text-[#0A274D]">5,000+ homes and businesses</strong>,
-                Cool Care focuses on transparent, respectful service across
-                Thiruvananthapuram.
+                over <strong className="font-semibold text-[#0A274D]">5,000+ homes and businesses</strong>,
+                Cool Care focuses on transparent, 24/7 support across Thiruvananthapuram.
               </p>
 
-              {/* Residential & Commercial Split Box */}
-              <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                <div className="rounded-xl border border-sky-200/80 bg-white p-4 shadow-2xs">
-                  <Home className="h-5 w-5 text-[#00449E]" aria-hidden="true" />
-                  <h3 className="mt-2 text-sm font-bold text-[#0A274D]">
-                    Residential Homes
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Houses, flats &amp; villas needing split or window AC repair, cleaning,
-                    gas filling, or shifting.
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-sky-200/80 bg-white p-4">
+                  <div className="flex items-center gap-2">
+                    <Home className="h-4 w-4 text-[#00449E]" aria-hidden="true" />
+                    <h3 className="text-sm font-bold text-[#0A274D]">Residential Homes</h3>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    Houses, flats &amp; villas: split or window repair, cleaning, gas filling &amp; shifting.
                   </p>
                 </div>
-                <div className="rounded-xl border border-sky-200/80 bg-white p-4 shadow-2xs">
-                  <Building2 className="h-5 w-5 text-[#00449E]" aria-hidden="true" />
-                  <h3 className="mt-2 text-sm font-bold text-[#0A274D]">
-                    Commercial Spaces
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Offices, retail shops, clinics &amp; commercial buildings requiring
-                    scheduled upkeep or breakdown fixes.
+                <div className="rounded-xl border border-sky-200/80 bg-white p-4">
+                  <div className="flex items-center gap-2">
+                    <Building2 className="h-4 w-4 text-[#00449E]" aria-hidden="true" />
+                    <h3 className="text-sm font-bold text-[#0A274D]">Commercial Spaces</h3>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    Offices, shops &amp; clinics: Cassette, Ductable, Centralised &amp; Tower AC care.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 overflow-hidden rounded-2xl border border-sky-200 bg-white p-2 shadow-sm">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-sky-200 bg-white p-2 shadow-xs">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#EAF4FF]">
                   <Image
                     src="/images/ac-deep-cleaning-service.jpg"
@@ -515,93 +423,114 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              {WHY_CHOOSE_POINTS.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-sky-200/80 bg-white/95 p-5 shadow-xs transition-shadow hover:shadow-md sm:p-6"
-                >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#00449E]">
-                    <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+            <div className="rounded-3xl border border-sky-200/90 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7">
+              <div className="grid gap-6 sm:grid-cols-2">
+                {WHY_CHOOSE_POINTS.map((item) => (
+                  <div key={item.title} className="flex items-start gap-3">
+                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF4FF] text-[#00449E]">
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-[#0A274D] sm:text-base">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="mt-3.5 text-base font-bold text-[#0A274D]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
+                ))}
+              </div>
+
+              {/* 3-Step Transparent AC Service Process */}
+              <div className="mt-8 border-t border-sky-100 pt-6">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#00449E]">
+                  How Cool Care Works — 3 Simple Steps
+                </p>
+                <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                  {SERVICE_PROCESS_STEPS.map((item) => (
+                    <div
+                      key={item.step}
+                      className="rounded-2xl border border-sky-100 bg-[#F4F9FF] p-4"
+                    >
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#123B68] text-xs font-bold text-white">
+                        {item.step}
+                      </span>
+                      <h4 className="mt-2.5 text-sm font-bold text-[#0A274D]">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. SERVICE LOCATIONS + POPULAR LOCAL AC SERVICE COMBINATIONS (MAX LOCAL SEO) */}
-      <section id="service-areas" className="bg-[#EAF4FF] py-14 sm:py-20">
+      {/* 5. SERVICE ZONES OVERVIEW (Full Locality Explorer Lives on Page 2) */}
+      <section id="service-areas" className="bg-[#EAF4FF] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00449E] ring-1 ring-sky-200/80">
-              Wide Local Coverage
-            </span>
-            <h2 className="mt-3 text-2xl font-extrabold text-[#0A274D] sm:text-3xl lg:text-4xl">
-              AC Service Available Across Thiruvananthapuram &amp; Nearby Towns
-            </h2>
-            <p className="mt-3 text-sm text-slate-700 sm:text-base">
-              Looking for an{" "}
-              <strong className="font-semibold text-slate-900">
-                AC technician near you in Trivandrum
-              </strong>
-              ? We serve homes and businesses across city localities and extended northern
-              towns including{" "}
-              <strong className="font-semibold text-slate-900">
-                {CONFIRMED_MAIN_AREAS.slice(1).join(", ")}
-              </strong>
-              .
-            </p>
-          </div>
-
-          <div className="mt-9 sm:mt-10">
-            <LocalityExplorer />
-          </div>
-
-          {/* Natural Geo-Service Combination Cards (High-Intent Local SEO Without Spam) */}
-          <div className="mt-12 border-t border-sky-200/80 pt-10">
-            <h3 className="text-center text-lg font-extrabold text-[#0A274D] sm:text-2xl">
-              Popular Local AC Services Across Thiruvananthapuram
-            </h3>
-            <p className="mx-auto mt-2 max-w-2xl text-center text-xs text-slate-600 sm:text-sm">
-              Dedicated doorstep AC repair, gas filling, cleaning, and installation tailored
-              to key residential and commercial hubs across Trivandrum district.
-            </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {LOCAL_SERVICE_HIGHLIGHTS.map((item) => (
-                <Link
-                  key={item.title}
-                  href={item.href}
-                  className="group flex flex-col justify-between rounded-2xl border border-sky-200/80 bg-white/95 p-5 shadow-2xs transition-all hover:border-[#00449E]/40 hover:shadow-md"
-                >
-                  <div>
-                    <h4 className="text-sm font-bold text-[#0A274D] group-hover:text-[#00449E] sm:text-base">
-                      {item.title}
-                    </h4>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                      {item.description}
-                    </p>
-                  </div>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#00449E]">
-                    <span>View service details</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00449E] ring-1 ring-sky-200/80">
+                Wide Local Coverage
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl lg:text-4xl">
+                Serving Thiruvananthapuram &amp; Nearby Towns 24/7
+              </h2>
+              <p className="mt-2.5 text-sm text-slate-600 sm:text-base">
+                Doorstep coverage across{" "}
+                <strong className="font-semibold text-slate-800">
+                  {CONFIRMED_MAIN_AREAS.slice(1).join(", ")}
+                </strong>{" "}
+                and 100+ residential wards.
+              </p>
             </div>
+            <Link
+              href="/ac-services-trivandrum/#areas-we-serve"
+              prefetch
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[#123B68] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-75 hover:bg-[#0A274D]"
+            >
+              <span>Search All 100+ Localities</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {COVERAGE_TABLE_ROWS.map((row) => (
+              <Link
+                key={row.zone}
+                href="/ac-services-trivandrum/#areas-we-serve"
+                prefetch
+                className="group flex flex-col justify-between rounded-2xl border border-sky-200/80 bg-white p-4 shadow-2xs transition-colors duration-75 hover:border-[#00449E]/40"
+              >
+                <div>
+                  <div className="flex items-center gap-2 text-[#00449E]">
+                    <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <h3 className="text-sm font-bold text-[#0A274D] group-hover:text-[#00449E]">
+                      {row.zone}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    {row.primaryHubs}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#00449E]">
+                  <span>Check wards</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 6. GOOGLE REVIEWS & 5,000+ CLIENTS TRUST SECTION */}
-      <section className="border-y border-sky-200/80 bg-gradient-to-r from-[#DCEEFF] via-[#E6F3FF] to-[#DCEEFF] py-14 sm:py-16">
+      <section className="border-y border-sky-200/80 bg-gradient-to-r from-[#DCEEFF] via-[#E6F3FF] to-[#DCEEFF] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-sky-200/80 bg-white p-6 shadow-sm sm:p-10">
             <div className="grid items-center gap-8 lg:grid-cols-12">
@@ -659,7 +588,7 @@ export default function HomePage() {
                   },
                   {
                     label: "Direct Local Support",
-                    text: "Speak directly by phone or WhatsApp at +91 99475 05260 in English or Malayalam.",
+                    text: `Speak directly by phone or WhatsApp at ${BUSINESS_CONFIG.phoneDisplay} in English or Malayalam.`,
                   },
                 ].map((card) => (
                   <div
@@ -701,80 +630,66 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. BOTTOM CONTACT, BOOKING FORM & MAP */}
+      {/* 8. BOTTOM CONTACT & SERVICE-AREA MAP */}
       <section
-        id="book-service"
-        className="relative overflow-hidden border-t border-sky-300/70 bg-[#DCEEFF] py-14 sm:py-20"
+        id="contact-map"
+        className="border-t border-sky-300/70 bg-[#DCEEFF] py-12 sm:py-16"
       >
-        <div aria-hidden="true" className="absolute inset-0">
-          <Image
-            src="/images/ac-installation-commercial.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-[70%_20%] opacity-22"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#E4F2FF]/92 via-[#DCEEFF]/86 to-[#CFE7FF]/82" />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="min-w-0 lg:col-span-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="min-w-0 lg:col-span-5">
               <span className="inline-flex items-center rounded-full border border-sky-200 bg-white px-3.5 py-1 text-xs font-bold text-[#00449E] shadow-2xs">
-                5,000+ Clients Served • Book Today
+                24/7 Available • 5,000+ Clients Served
               </span>
-              <h2 className="mt-3 text-2xl font-extrabold text-[#0A274D] sm:text-3xl lg:text-4xl">
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
                 Need AC Repair or Servicing in Thiruvananthapuram?
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base">
-                Don&apos;t let cooling issues, water leakage, or dusty filters disturb
-                your comfort. Contact Cool Care for home AC repair, deep cleaning, gas
-                filling, installation, or commercial maintenance.
+              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                Contact Cool Care 24/7 for home AC repair, deep cleaning, gas filling,
+                installation, piping, or commercial maintenance.
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <CallButton
                   label={`Call ${BUSINESS_CONFIG.phoneDisplay}`}
                   trackingLabel="home_bottom_call"
                   variant="primary"
                   size="lg"
-                  className="w-full sm:w-auto"
+                  className="w-full"
                 />
                 <WhatsAppButton
                   label="WhatsApp Booking"
                   trackingLabel="home_bottom_whatsapp"
                   size="lg"
-                  className="w-full sm:w-auto"
+                  className="w-full"
                 />
               </div>
+            </div>
 
-              {/* Thiruvananthapuram Service-Area Map Embed */}
-              <div className="mt-8 overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-md shadow-[#123B68]/8">
+            <div className="min-w-0 lg:col-span-7">
+              <div className="overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-sm">
                 <iframe
                   title="Cool Care AC Service Coverage Map – Thiruvananthapuram, Kerala"
                   src="https://www.google.com/maps?q=Thiruvananthapuram,Kerala,India&output=embed"
                   width="100%"
-                  height="250"
+                  height="280"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="block w-full border-0"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-sky-100 bg-[#F7FBFF] px-4 py-2.5 text-xs text-slate-700">
                   <span className="font-medium">
-                    Service Area: Thiruvananthapuram &amp; Nearby Towns
+                    Service Area: Thiruvananthapuram &amp; Nearby Towns (24/7)
                   </span>
                   <Link
-                    href="/ac-services-trivandrum"
+                    href="/ac-services-trivandrum/"
+                    prefetch
                     className="font-bold text-[#00449E] hover:underline"
                   >
                     See All Services &amp; Areas &rarr;
                   </Link>
                 </div>
               </div>
-            </div>
-
-            <div className="min-w-0 lg:col-span-6">
-              <BookingForm />
             </div>
           </div>
         </div>

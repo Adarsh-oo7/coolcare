@@ -57,6 +57,7 @@ export function LocalityExplorer({
           <input
             id="locality-search"
             type="search"
+            suppressHydrationWarning
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Check your area (e.g. Pattom, Kazhakkoottam, Attingal, Varkala...)"

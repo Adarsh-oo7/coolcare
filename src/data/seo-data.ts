@@ -21,12 +21,40 @@ export interface ServiceItem {
 }
 
 export interface ProblemItem {
+  id: string;
   title: string;
   searchIntent: string;
   symptom: string;
   action: string;
   whatsappPrompt: string;
 }
+
+export const QUICK_REPAIR_CHECKLIST = [
+  {
+    label: "AC Installation",
+    anchor: "ac-installation",
+  },
+  {
+    label: "AC Power On Issues",
+    anchor: "ac-power-on-issues",
+  },
+  {
+    label: "AC Unwanted Smell",
+    anchor: "ac-unwanted-smell",
+  },
+  {
+    label: "AC Gas Problem",
+    anchor: "ac-gas-filling",
+  },
+  {
+    label: "AC Compressor Repair",
+    anchor: "ac-compressor-repair",
+  },
+  {
+    label: "AC Water Leakage Repair",
+    anchor: "ac-water-leakage-repair",
+  },
+] as const;
 
 export interface LocalityCluster {
   id: string;
@@ -69,9 +97,9 @@ export const CUSTOMER_INTENTS = [
     eyebrow: "Breakdown & Repair",
     title: "AC Not Cooling or Leaking?",
     description:
-      "Get troubleshooting for cooling loss, indoor water leakage, unusual noise, or startup faults across Thiruvananthapuram.",
+      "Get prompt doorstep troubleshooting for cooling loss, indoor water leakage, inverter PCB faults, unusual noise, or startup issues across Thiruvananthapuram.",
     ctaLabel: "Book Repair on WhatsApp",
-    href: "/ac-services-trivandrum#ac-repair",
+    href: "/ac-services-trivandrum/#ac-repair",
     whatsappText:
       "Hi Cool Care, my AC has a problem (not cooling / leaking / not turning on). I need an AC repair technician.",
   },
@@ -80,20 +108,20 @@ export const CUSTOMER_INTENTS = [
     eyebrow: "Cleaning & Gas Check",
     title: "Routine AC Service & Gas Filling",
     description:
-      "Keep your split or window AC clean, odour-free, and cooling efficiently with thorough servicing and refrigerant leak inspection.",
+      "Restore strong cooling and clean indoor air with split & window AC deep cleaning, drain line flushing, and leak-checked R32/R410A/R22 gas filling.",
     ctaLabel: "Explore Cleaning & Gas Filling",
-    href: "/ac-services-trivandrum#ac-servicing-cleaning",
+    href: "/ac-services-trivandrum/#ac-servicing-cleaning",
     whatsappText:
       "Hi Cool Care, I want to book AC servicing / deep cleaning or AC gas check at home.",
   },
   {
     id: "installation",
     eyebrow: "New Unit & Relocation",
-    title: "AC Installation & Shifting",
+    title: "AC Installation, Piping & Shifting",
     description:
-      "Need a new air conditioner fitted or relocating your existing AC to another room or home? Book safe installation & shifting.",
+      "Need a new air conditioner installed, concealed copper piping laid during construction, or safe AC uninstallation and shifting? Book trained technicians.",
     ctaLabel: "View Installation & Shifting",
-    href: "/ac-services-trivandrum#ac-installation",
+    href: "/ac-services-trivandrum/#ac-installation",
     whatsappText:
       "Hi Cool Care, I need AC installation / uninstallation & shifting service.",
   },
@@ -102,19 +130,19 @@ export const CUSTOMER_INTENTS = [
 export const SERVICES: ServiceItem[] = [
   {
     id: "ac-repair",
-    title: "AC Repair Services",
+    title: "AC Repair Services in Trivandrum",
     shortTitle: "AC Repair",
     summary:
-      "Professional troubleshooting and repair for air conditioners experiencing cooling problems, water leakage, unusual noise and other technical issues.",
+      "Doorstep troubleshooting and repair for Inverter, Split, and Window ACs experiencing cooling loss, water leakage, PCB faults, or unusual noise.",
     detailedIntro:
-      "Experiencing problems with your split, window, or inverter air conditioner? Our AC repair technicians in Trivandrum diagnose the root cause clearly before starting work, covering electrical, airflow, drainage, and cooling issues.",
+      "Experiencing weak cooling, sudden tripping, or water dripping from your split, inverter, or window air conditioner? Our AC repair technicians in Thiruvananthapuram diagnose electrical, PCB, airflow, drainage, and compressor issues transparently before starting work.",
     includes: [
       "AC not cooling properly or taking too long to cool",
       "Water leakage from indoor AC units & blocked drain lines",
-      "Unusual noise, rattling, and unit vibration",
-      "AC not switching on, power supply & startup troubleshooting",
-      "Indoor airflow restrictions & outdoor condenser unit faults",
-      "General cooling performance inspection and component repair",
+      "Inverter AC PCB, sensor, capacitor & fan motor repair",
+      "Unusual noise, rattling, and outdoor unit vibration",
+      "AC not switching on, MCB tripping & startup troubleshooting",
+      "Post-repair airflow, amp-draw & cooling temperature check",
     ],
     localNote:
       "Available for home AC repair in Trivandrum, Pattom, Kowdiar, Kazhakkoottam, Karamana, Attingal, and nearby areas.",
@@ -130,15 +158,15 @@ export const SERVICES: ServiceItem[] = [
     title: "AC Servicing & Deep Cleaning",
     shortTitle: "AC Servicing & Cleaning",
     summary:
-      "Keep your air conditioner clean and performing efficiently with regular AC servicing and deep cleaning for split and window units.",
+      "Thorough indoor and outdoor AC deep cleaning for Split, Window, and Inverter ACs to boost cooling speed, reduce dust/allergy triggers, and stop bad odours.",
     detailedIntro:
-      "Dust, humidity, and clogged coils reduce cooling efficiency and cause bad smells inside rooms. Regular AC servicing and deep cleaning helps restore steady airflow, cleaner air, and reliable cooling.",
+      "Coastal humidity, trapped dust, and clogged coils in Thiruvananthapuram can trigger allergies, musty smells, weak cooling, and higher electricity bills. Our deep AC servicing washes filters, coils, and drain trays so your family breathes cleaner, cooler air.",
     includes: [
-      "Indoor AC unit cover & blower wheel cleaning",
-      "Air filter wash and dust removal",
-      "Evaporator cooling coil cleaning",
-      "Drainage tray and drain pipe flushing to prevent leaks",
-      "Outdoor condenser unit wash and debris clearance",
+      "Indoor AC unit cover, air filter & blower wheel deep wash",
+      "Evaporator cooling coil cleaning to clear trapped dust & allergens",
+      "Drainage tray and drain pipe flushing to prevent water leaks",
+      "Outdoor condenser coil wash and airflow debris clearance",
+      "Anti-odour hygiene rinse for fresher indoor air",
       "Post-service cooling temperature and airflow check",
     ],
     localNote:
@@ -152,17 +180,18 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: "ac-gas-filling",
-    title: "AC Gas Filling & Refrigerant Services",
+    title: "AC Gas Filling & Refrigerant Leak Check",
     shortTitle: "AC Gas Filling",
     summary:
-      "AC refrigerant inspection, pressure testing, leak checking and gas refilling based on your air conditioner's actual requirement.",
+      "Precision AC refrigerant pressure testing, flare & coil leak detection, vacuuming, and R32, R410A, or R22 gas refilling based on actual unit needs.",
     detailedIntro:
-      "Refrigerant does not get used up during normal operation—low gas usually points to a leak in joints, flares, or coils. We inspect pressure levels and check for gas leakage before refilling so your cooling lasts.",
+      "AC refrigerant does not get consumed during normal cooling—low gas almost always means a leak at flare nuts, valves, or copper coils. We test pressure with manifold gauges and fix leaks first before charging R32, R410A, or R22 refrigerant so your cooling lasts.",
     includes: [
       "Refrigerant pressure inspection with manifold gauges",
-      "Leak checking across joints, valves, and copper lines",
-      "Refrigerant top-up or full gas charging when required",
-      "Vacuuming and system seal verification where applicable",
+      "Leak checking across flare joints, valves, and copper lines",
+      "Brazing / flare repair before refilling when leaks are found",
+      "R32, R410A & R22 refrigerant top-up or full gas charging",
+      "Vacuuming and system seal verification before charging",
       "Cooling output and amp-draw performance check after filling",
     ],
     localNote:
@@ -176,18 +205,18 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: "ac-installation",
-    title: "AC Installation",
+    title: "AC Installation in Thiruvananthapuram",
     shortTitle: "AC Installation",
     summary:
-      "Proper installation of split and window air conditioning units for homes, apartments, offices and shops, subject to site requirements.",
+      "Accurate Split and Window AC installation for homes, flats, offices, and shops with spirit-level mounting, sealed flare joints, and full test run.",
     detailedIntro:
-      "Correct mounting height, wall alignment, drainage slope, and outdoor unit airflow directly affect how well your new AC cools. We carry out neat, secure AC installations for residential and commercial spaces.",
+      "Correct indoor mounting height, proper drain slope, tight flare connections, and unobstructed outdoor airflow determine how efficiently a new AC cools and how long its compressor lasts. Cool Care performs neat residential and commercial AC installations.",
     includes: [
-      "Site check for indoor & outdoor unit placement",
-      "Secure bracket mounting and spirit-level alignment",
-      "Copper pipe connection, insulation, and drain pipe routing",
-      "Electrical connection check and leak test at flare joints",
-      "Full test run for cooling, drainage, and noise levels",
+      "Site inspection for optimal indoor & outdoor unit placement",
+      "Secure bracket mounting and spirit-level wall alignment",
+      "Copper pipe flaring, thermal insulation & drain pipe routing",
+      "Electrical connection check and soap/pressure leak test",
+      "Full operational test run for cooling, drainage, and noise",
     ],
     localNote:
       "Providing home and office AC installation in Kazhakkoottam, Technopark area, Sreekariyam, Pattom, and across Trivandrum.",
@@ -203,15 +232,15 @@ export const SERVICES: ServiceItem[] = [
     title: "AC Uninstallation & Shifting",
     shortTitle: "AC Uninstallation & Shifting",
     summary:
-      "Safe AC removal, shifting, relocation handling and reinstallation services when moving your air conditioner to a new home or room.",
+      "Safe AC removal with refrigerant pump-down, careful handling during home or room shifting, and complete reinstallation across Trivandrum.",
     detailedIntro:
-      "Planning to shift houses or move an AC to another room? Improper removal can waste refrigerant or bend copper lines. Cool Care handles careful uninstallation, relocation assistance, and reinstallation.",
+      "Moving houses or shifting an AC to another room? Unprofessional dismantling can vent refrigerant or kink copper tubing. Cool Care handles pump-down uninstallation, protective transport handling, and leak-checked reinstallation.",
     includes: [
-      "Safe refrigerant pump-down before dismantling (where unit is operational)",
+      "Safe refrigerant pump-down before dismantling (where operational)",
       "Careful removal of indoor unit, outdoor condenser, and brackets",
-      "Protective disconnection of copper tubing and wiring",
-      "Relocation support between rooms or properties",
-      "Reinstallation, leak check, and cooling test at the new location",
+      "Protective disconnection of copper tubing and power wiring",
+      "Room-to-room or property-to-property AC relocation support",
+      "Reinstallation, joint leak check & cooling test at new site",
     ],
     localNote:
       "Reliable AC uninstallation and shifting service across Karamana, Vattiyoorkavu, Kazhakkoottam, Attingal, and Killimanoor.",
@@ -227,15 +256,15 @@ export const SERVICES: ServiceItem[] = [
     title: "AC Piping Services (Copper & Drain Piping)",
     shortTitle: "AC Piping Services",
     summary:
-      "Concealed and exposed AC copper piping, thermal insulation, drain line routing, and pressure testing for new homes, renovations, and commercial buildings.",
+      "Concealed and exposed AC copper piping, thermal insulation, sloped drain routing, and pressure testing for new homes, flats, and commercial builds.",
     detailedIntro:
-      "Building a new house, renovating an apartment, or setting up an office in Thiruvananthapuram? Cool Care provides neat, leak-tested AC copper piping and drainage line installations sized cleanly for split, cassette, ductable, and centralised AC systems.",
+      "Constructing a new home, finishing an apartment interior, or setting up an office in Thiruvananthapuram? Cool Care installs properly gauged copper refrigerant lines and sloped condensate drain piping for Split, Cassette, Ductable, and Centralised AC systems.",
     includes: [
-      "Concealed copper piping during construction & renovation",
+      "Concealed AC copper piping before wall chasing & plastering",
       "Exposed copper line routing with neat PVC trunking & casing",
-      "Quality thermal foam insulation & protective wrapping",
+      "Closed-cell thermal foam insulation & UV-safe wrapping",
       "Properly sloped condensate drain pipe installation",
-      "Nitrogen / pressure leak testing before wall plastering",
+      "Pressure leak testing prior to false ceiling or plaster closure",
       "Piping support for Split, Cassette, Ductable & Centralised AC",
     ],
     localNote:
@@ -252,16 +281,16 @@ export const SERVICES: ServiceItem[] = [
     title: "AC AMC Services (Annual Maintenance Contracts)",
     shortTitle: "AC AMC Services",
     summary:
-      "Scheduled Annual Maintenance Contracts (AMC) for residential homes, offices, shops, clinics, and commercial spaces to keep all AC brands running reliably year-round.",
+      "Planned Annual Maintenance Contracts (AMC) for homes, offices, clinics, and showrooms to keep all AC brands efficient and breakdown-free year-round.",
     detailedIntro:
-      "Avoid sudden summer breakdowns and high electricity bills with Cool Care's AC AMC Services. We offer structured preventive maintenance plans covering Split, Window, Cassette, Ductable, Centralised, and Tower AC systems for all companies.",
+      "Prevent peak-summer AC breakdowns and rising electricity costs with Cool Care's AC AMC Services. Our scheduled preventive maintenance contracts cover Split, Window, Cassette, Ductable, Centralised, and Tower ACs across all companies.",
     includes: [
       "Scheduled periodic filter, coil & condenser cleaning visits",
-      "Preventive electrical, drainage & cooling performance inspections",
+      "Preventive electrical, drainage & cooling performance checks",
       "Priority breakdown troubleshooting support for AMC units",
       "Coverage for Split, Window, Cassette, Ductable & Tower ACs",
-      "Service & maintenance plans for all AC brands and companies",
-      "Customized single-home or multi-unit commercial AMC schedules",
+      "Multi-brand service & maintenance for all AC companies",
+      "Flexible single-home or multi-unit commercial AMC plans",
     ],
     localNote:
       "Offering AC AMC services for homes, offices, clinics & shops across Trivandrum, Technopark, Pattom, Kowdiar, Karamana & Attingal.",
@@ -277,15 +306,15 @@ export const SERVICES: ServiceItem[] = [
     title: "Commercial, Cassette, Ductable, Centralised & Tower AC Services",
     shortTitle: "Commercial & Central AC",
     summary:
-      "Expert servicing, repair, installation & maintenance for Cassette AC, Ductable AC, Centralised AC, and Tower AC systems across all companies.",
+      "Dedicated servicing, repair, installation & maintenance for Cassette AC, Ductable AC, Centralised AC, and Tower AC systems across all companies.",
     detailedIntro:
-      "Commercial buildings and large spaces demand dependable HVAC care. Cool Care handles servicing, troubleshooting, piping, and maintenance for Cassette, Ductable, Centralised, and Tower AC systems across offices, retail showrooms, hotels, auditoriums, and clinics.",
+      "Commercial workplaces, clinics, and retail spaces rely on uninterrupted cooling. Cool Care services, repairs, and maintains Cassette, Ductable, Centralised, and Tower AC units across offices, showrooms, hotels, clinics, and halls in Thiruvananthapuram.",
     includes: [
-      "Cassette AC servicing, drainage clearing & cooling repair",
-      "Ductable AC maintenance, airflow checks & component repair",
+      "Cassette AC servicing, drain pump clearing & cooling repair",
+      "Ductable AC maintenance, airflow balancing & fault repair",
       "Centralised AC preventive inspection & system maintenance",
-      "Tower AC (floor-standing) cleaning, gas check & troubleshooting",
-      "Multi-brand commercial support for offices, shops & buildings",
+      "Tower AC (floor-standing) cleaning, gas check & repair",
+      "Multi-brand commercial support for offices, shops & clinics",
       "Flexible periodic upkeep & commercial AMC coordination",
     ],
     localNote:
@@ -326,14 +355,15 @@ export const WHY_CHOOSE_POINTS = [
       "Book directly by phone or WhatsApp without complex forms—share your locality and AC symptom to schedule a visit.",
   },
   {
-    title: "Clean, Careful Workmanship",
+    title: "Clean, Careful Workmanship & Service Warranty",
     description:
-      "Respectful home visits with tidy work practices, proper leak checking before gas refilling, and post-service cooling tests.",
+      "Respectful home visits with tidy work practices, warranty-backed service support, leak checking before gas refilling, and post-service cooling tests.",
   },
 ] as const;
 
 export const COMMON_PROBLEMS: ProblemItem[] = [
   {
+    id: "ac-not-cooling",
     title: "AC Not Cooling Properly",
     searchIntent: "AC not cooling repair",
     symptom:
@@ -343,6 +373,7 @@ export const COMMON_PROBLEMS: ProblemItem[] = [
     whatsappPrompt: "Hi Cool Care, my AC is running but not cooling properly.",
   },
   {
+    id: "ac-water-leakage-repair",
     title: "AC Leaking Water Inside",
     searchIntent: "AC water leakage repair",
     symptom:
@@ -352,6 +383,7 @@ export const COMMON_PROBLEMS: ProblemItem[] = [
     whatsappPrompt: "Hi Cool Care, my indoor AC unit is leaking water.",
   },
   {
+    id: "ac-unusual-noise",
     title: "AC Making Unusual Noise",
     searchIntent: "AC making noise",
     symptom:
@@ -361,15 +393,17 @@ export const COMMON_PROBLEMS: ProblemItem[] = [
     whatsappPrompt: "Hi Cool Care, my AC is making an unusual noise.",
   },
   {
-    title: "AC Not Turning On / Suddenly Stopped",
+    id: "ac-power-on-issues",
+    title: "AC Not Turning On / Power On Issues",
     searchIntent: "AC not turning on",
     symptom:
       "Unit shows no display, trips the MCB, or stops working mid-cycle without restarting.",
     action:
       "We inspect power connections, stabilizer input, sensor issues, PCB faults, and remote receiver responses safely.",
-    whatsappPrompt: "Hi Cool Care, my AC is not turning on / suddenly stopped working.",
+    whatsappPrompt: "Hi Cool Care, my AC is not turning on / has a power-on issue.",
   },
   {
+    id: "ac-gas-problem",
     title: "Low AC Gas Symptoms & Frosting",
     searchIntent: "AC gas low symptoms",
     symptom:
@@ -379,24 +413,27 @@ export const COMMON_PROBLEMS: ProblemItem[] = [
     whatsappPrompt: "Hi Cool Care, I suspect low AC gas / ice on AC pipes and need an inspection.",
   },
   {
-    title: "Bad Smell & Musty Odour from AC",
+    id: "ac-unwanted-smell",
+    title: "Bad Smell & Unwanted Odour from AC",
     searchIntent: "AC bad smell cleaning",
     symptom:
-      "Unpleasant damp or dusty smell whenever the air conditioner starts cooling.",
+      "Unpleasant damp, musty, or dusty smell whenever the air conditioner starts cooling.",
     action:
       "Caused by moisture, dust, and buildup inside filters, drain trays, and evaporator coils. Solved through thorough AC deep cleaning.",
-    whatsappPrompt: "Hi Cool Care, my AC has a bad smell and needs deep cleaning.",
+    whatsappPrompt: "Hi Cool Care, my AC has an unwanted smell and needs deep cleaning.",
   },
   {
-    title: "Outdoor Unit Not Working",
-    searchIntent: "AC outdoor unit not working",
+    id: "ac-compressor-repair",
+    title: "AC Compressor & Outdoor Unit Repair",
+    searchIntent: "AC compressor repair",
     symptom:
-      "Indoor unit blows room-temperature air while the outdoor fan or compressor stays off.",
+      "Indoor unit blows room-temperature air while the outdoor compressor or condenser fan fails to start or trips.",
     action:
-      "We troubleshoot outdoor capacitor, fan motor, communication wire, contactor, and compressor startup conditions.",
-    whatsappPrompt: "Hi Cool Care, my AC outdoor unit is not working.",
+      "We troubleshoot outdoor capacitor, overload protector, fan motor, communication wire, contactor, and compressor startup faults.",
+    whatsappPrompt: "Hi Cool Care, my AC compressor / outdoor unit needs inspection and repair.",
   },
   {
+    id: "ac-slow-cooling",
     title: "AC Taking Too Long to Cool",
     searchIntent: "AC taking too long to cool",
     symptom:
@@ -643,49 +680,55 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: "Do you provide AC repair at home in Trivandrum?",
     answer:
-      "Yes. Cool Care provides doorstep home AC repair, servicing, and maintenance across our supported service areas in Thiruvananthapuram and nearby towns.",
+      "Yes. Cool Care provides doorstep home AC repair, servicing, and maintenance across supported localities in Thiruvananthapuram (Trivandrum) and nearby towns for both Inverter and Non-Inverter ACs.",
     language: "en",
   },
   {
-    question: "Do you provide AC gas filling and leak checking?",
+    question: "Which AC brands and types do you service?",
     answer:
-      "Yes. We provide AC gas filling services including refrigerant pressure inspection and leak checking before refilling, based on what your air conditioner actually requires.",
+      "Cool Care services all AC companies and brands across Split AC, Window AC, Inverter AC, Cassette AC, Ductable AC, Centralised AC, and Tower AC systems for homes, offices, and commercial buildings.",
+    language: "en",
+  },
+  {
+    question: "Do you provide AC gas filling and leak checking (R32, R410A, R22)?",
+    answer:
+      "Yes. We inspect refrigerant pressure with manifold gauges, trace and seal leaks across flare joints or coils first, and perform R32, R410A, or R22 AC gas filling based on your unit's actual requirement.",
     language: "en",
   },
   {
     question: "Can I book AC installation, uninstallation, and shifting?",
     answer:
-      "Yes. You can contact Cool Care for new AC installation, safe AC uninstallation, relocation shifting, and reinstallation for residential and commercial spaces.",
+      "Yes. You can contact Cool Care for new Split or Window AC installation, refrigerant pump-down uninstallation, room-to-room or home relocation shifting, and reinstallation.",
     language: "en",
   },
   {
     question: "Which areas around Thiruvananthapuram do you cover?",
     answer:
-      "We cover Thiruvananthapuram city localities including Kazhakkoottam, Sreekariyam, Pattom, Kowdiar, Medical College, Peroorkada, Vattiyoorkavu, and Karamana, as well as nearby towns including Attingal, Venjaramoodu, Varkala, and Killimanoor. Call or WhatsApp us to confirm technician availability in your exact locality.",
+      "We cover Thiruvananthapuram city localities including Kazhakkoottam, Technopark, Sreekariyam, Pattom, Kowdiar, Medical College, Peroorkada, Vattiyoorkavu, and Karamana, as well as nearby towns including Attingal, Venjaramoodu, Varkala, and Killimanoor.",
     language: "en",
   },
   {
     question: "How can I book an AC technician with Cool Care?",
     answer:
-      "Simply call us or tap the WhatsApp booking button, share your location and AC issue (such as not cooling, leaking water, cleaning, or installation), and our team will coordinate a convenient visit.",
+      "Call us or tap the WhatsApp booking button, share your locality and AC issue (such as not cooling, leaking water, deep cleaning, gas check, or installation), and our team will confirm technician availability.",
     language: "en",
   },
   {
     question: "Do you handle AC piping services, AC AMC, and commercial Cassette or Ductable ACs?",
     answer:
-      "Yes. Cool Care provides AC copper piping (concealed and exposed), Annual Maintenance Contracts (AC AMC), and repair & maintenance for Split, Window, Cassette, Ductable, Centralised, and Tower ACs across all companies.",
+      "Yes. Cool Care provides concealed and exposed AC copper piping for new builds, Annual Maintenance Contracts (AC AMC), and repair & maintenance for Cassette, Ductable, Centralised, and Tower ACs across all companies.",
     language: "en",
   },
   {
     question: "തിരുവനന്തപുരത്ത് വീട്ടിൽ AC സർവീസും റിപ്പയറും ലഭിക്കുമോ? (Home AC Service in Trivandrum)",
     answer:
-      "അതെ. തിരുവനന്തപുരം നഗരത്തിലും സമീപ പ്രദേശങ്ങളിലും (ആറ്റിങ്ങൽ, കഴക്കൂട്ടം, പട്ടം, കവടിയാർ, കരമന, വെഞ്ഞാറമൂട്, വർക്കല, കിളിമാനൂർ) Cool Care വീട്ടിലെത്തി AC റിപ്പയർ, ക്ലീനിംഗ്, ഗ്യാസ് ഫില്ലിംഗ്, ഇൻസ്റ്റാളേഷൻ സേവനങ്ങൾ നൽകുന്നു. ബുക്ക് ചെയ്യാൻ വിളിക്കുകയോ WhatsApp ചെയ്യുകയോ ചെയ്യാം.",
+      "അതെ. തിരുവനന്തപുരം നഗരത്തിലും സമീപ പ്രദേശങ്ങളിലും (ആറ്റിങ്ങൽ, കഴക്കൂട്ടം, പട്ടം, കവടിയാർ, കരമന, വെഞ്ഞാറമൂട്, വർക്കല, കിളിമാനൂർ) Cool Care വീട്ടിലെത്തി AC റിപ്പയർ, ഡീപ് ക്ലീനിംഗ്, ഗ്യാസ് ഫില്ലിംഗ്, ഇൻസ്റ്റാളേഷൻ, AC ഷിഫ്റ്റിംഗ് സേവനങ്ങൾ നൽകുന്നു. ബുക്ക് ചെയ്യാൻ വിളിക്കുകയോ WhatsApp ചെയ്യുകയോ ചെയ്യാം.",
     language: "ml",
   },
   {
     question: "AC തണുക്കുന്നില്ല (AC cooling illa) അല്ലെങ്കിൽ വെള്ളം ലീക്കാവുന്നു — എന്ത് ചെയ്യണം?",
     answer:
-      "ഫിൽട്ടറിലെ പൊടി, കോയിൽ അഴുക്ക്, ഡ്രെയിൻ പൈപ്പ് ബ്ലോക്ക്, അല്ലെങ്കിൽ ഗ്യാസ് കുറവ് എന്നിവയാകാം കാരണം. ശരിയായ പരിശോധനയിലൂടെ പ്രശ്നം കണ്ടെത്തി പരിഹരിക്കാൻ Cool Care ടെക്നീഷ്യനെ WhatsApp അല്ലെങ്കിൽ ഫോൺ വഴി ബുക്ക് ചെയ്യുക.",
+      "ഫിൽട്ടറിലെ പൊടി, കോയിൽ അഴുക്ക്, ഡ്രെയിൻ പൈപ്പ് ബ്ലോക്ക്, അല്ലെങ്കിൽ ഗ്യാസ് ലീക്ക് എന്നിവയാകാം കാരണം. ശരിയായ പരിശോധനയിലൂടെ പ്രശ്നം കണ്ടെത്തി പരിഹരിക്കാൻ Cool Care ടെക്നീഷ്യനെ WhatsApp അല്ലെങ്കിൽ ഫോൺ വഴി ബുക്ക് ചെയ്യുക.",
     language: "ml",
   },
   {
@@ -694,43 +737,49 @@ export const HOME_FAQS: FaqItem[] = [
       "സാധാരണ ഉപയോഗത്തിൽ AC ഗ്യാസ് തീർന്നുപോകില്ല; പൈപ്പിലോ ജോയിന്റിലോ ലീക്ക് ഉണ്ടാകുമ്പോഴാണ് ഗ്യാസ് കുറയുന്നത്. Cool Care ആദ്യം പ്രഷറും ലീക്കും പരിശോധിച്ച് പരിഹരിച്ച ശേഷമാണ് ആവശ്യമെങ്കിൽ ഗ്യാസ് ഫില്ലിംഗ് ചെയ്യുന്നത്.",
     language: "ml",
   },
+  {
+    question: "വീടുകൾക്കും ഓഫീസുകൾക്കും AC AMC, AC പൈപ്പിംഗ് സേവനങ്ങൾ ലഭ്യമാണോ?",
+    answer:
+      "അതെ. പുതിയ വീടുകൾക്കും കെട്ടിടങ്ങൾക്കും കൺസീൽഡ് AC കോപ്പർ പൈപ്പിംഗ്, വാർഷിക മെയിന്റനൻസ് (AC AMC), കൂടാതെ Split, Window, Cassette, Ductable, Centralised, Tower AC-കൾക്കുള്ള സർവീസും Cool Care നൽകുന്നു.",
+    language: "ml",
+  },
 ];
 
 export const SERVICES_FAQS: FaqItem[] = [
   {
-    question: "How often should I service my air conditioner?",
+    question: "How often should I service my air conditioner in Trivandrum's climate?",
     answer:
-      "AC servicing frequency depends on daily usage, dust levels, and manufacturer recommendations. Regular filter cleaning and periodic professional deep cleaning help keep cooling efficient and prevent indoor water leaks.",
+      "Due to coastal humidity and dust in Thiruvananthapuram, regular home filter rinsing and periodic professional deep cleaning (typically every 4–6 months for heavy use or before peak summer) keep cooling fast, lower power consumption, and prevent indoor water leaks.",
   },
   {
     question: "Why is my AC running but not cooling the room?",
     answer:
-      "Common reasons include clogged air filters, dirty cooling coils, outdoor unit airflow blockages, electrical or capacitor faults, or refrigerant leakage. A technician inspection identifies the exact issue before any repair is done.",
+      "Common reasons include clogged air filters, dirty evaporator or condenser coils, outdoor unit airflow blockages, faulty capacitors or inverter PCB issues, or refrigerant leakage. A technician inspection identifies the exact cause before any repair is done.",
+  },
+  {
+    question: "What is the difference between basic cleaning and AC deep cleaning?",
+    answer:
+      "Basic cleaning only rinses the front mesh filters, whereas professional AC deep cleaning washes the evaporator coil, blower wheel, drain tray, drain line, and outdoor condenser coil to remove hidden grime, musty odours, and airflow restrictions.",
   },
   {
     question: "When does an AC need gas filling?",
     answer:
-      "Air conditioner refrigerant does not normally get consumed like fuel. Low gas usually indicates a leak that should be checked and fixed before refilling refrigerant.",
+      "Air conditioner refrigerant (R32, R410A, or R22) does not get consumed like fuel during normal use. Low gas almost always indicates a leak at flare nuts, valves, or coils that should be pressure-tested and repaired before refilling.",
   },
   {
     question: "Do you provide AC uninstallation and shifting when moving house?",
     answer:
-      "Yes. Cool Care provides AC uninstallation, safe handling for relocation, and reinstallation at your new home or office within our service coverage.",
+      "Yes. Cool Care performs refrigerant pump-down uninstallation (when the unit runs), protective handling for relocation, and complete reinstallation with leak testing at your new home or office.",
   },
   {
-    question: "Do you handle commercial AC maintenance for offices and shops?",
+    question: "When should concealed AC copper piping be installed during house construction?",
     answer:
-      "Yes. We provide commercial AC servicing, troubleshooting, and maintenance for offices, retail shops, and commercial buildings. Contact us with your location and unit count to discuss your requirements.",
+      "Concealed AC copper piping and sloped drain lines should be laid after brickwork/chasing and before wall plastering or false ceiling work, and pressure-tested for leaks before closing the wall.",
   },
   {
-    question: "Do you offer AC AMC services and AC piping for new buildings?",
+    question: "Do you handle commercial AC maintenance and AC AMC for offices and shops?",
     answer:
-      "Yes. We provide Annual Maintenance Contracts (AC AMC) for residential and commercial setups, as well as concealed and exposed AC copper piping and drain routing during house construction or office renovation.",
-  },
-  {
-    question: "Which AC types and brands do you service?",
-    answer:
-      "Cool Care provides service and maintenance for all companies/brands across Split AC, Window AC, Cassette AC, Ductable AC, Centralised AC, and Tower AC systems.",
+      "Yes. We provide commercial AC servicing, breakdown repair, and Annual Maintenance Contracts (AC AMC) for offices, Technopark workspaces, retail shops, clinics, and buildings across Split, Cassette, Ductable, Centralised, and Tower AC systems.",
   },
   {
     question: "Can I check technician availability for Attingal, Varkala, Venjaramoodu, or Killimanoor?",
@@ -746,19 +795,40 @@ export const TRUST_STATS = [
     sublabel: "Homes & businesses in Trivandrum",
   },
   {
+    value: "24/7",
+    label: "Always Available",
+    sublabel: "Round-the-clock AC support",
+  },
+  {
     value: "100+",
     label: "Localities Covered",
     sublabel: "City wards & nearby towns",
   },
   {
     value: "All Brands",
-    label: "All AC Systems",
+    label: "Warranty Service",
     sublabel: "Split, Window, Cassette, Ductable & Tower",
   },
+] as const;
+
+export const SERVICE_PROCESS_STEPS = [
   {
-    value: "EN / മ",
-    label: "Local Support",
-    sublabel: "English & മലയാളം booking",
+    step: "01",
+    title: "Share Locality & AC Issue",
+    description:
+      "Call or message on WhatsApp with your area in Thiruvananthapuram and symptom (not cooling, water leak, cleaning, gas check, or installation).",
+  },
+  {
+    step: "02",
+    title: "Clear Inspection & Estimate",
+    description:
+      "Our technician inspects airflow, coils, electrical/PCB components, or refrigerant pressure and explains findings and charges before starting.",
+  },
+  {
+    step: "03",
+    title: "Tidy Work & Cooling Verification",
+    description:
+      "After repair, deep cleaning, leak-checked gas filling, or installation, we verify drain flow, joint seals, and room cooling output.",
   },
 ] as const;
 
@@ -767,37 +837,37 @@ export const LOCAL_SERVICE_HIGHLIGHTS = [
     title: "Home AC Service near Kazhakkoottam & Technopark",
     description:
       "Doorstep split AC servicing, deep cleaning, and installation for apartments, homes, and offices across Kazhakkoottam, Kariavattom, Kulathoor, and Sreekariyam.",
-    href: "/ac-services-trivandrum#ac-servicing-cleaning",
+    href: "/ac-services-trivandrum/#ac-servicing-cleaning",
   },
   {
     title: "AC Repair & Deep Cleaning in Pattom & Kowdiar",
     description:
       "Fast troubleshooting for AC not cooling, water leakage, and periodic split & window AC cleaning across Pattom, Kowdiar, Medical College, Ulloor, and Peroorkada.",
-    href: "/ac-services-trivandrum#ac-repair",
+    href: "/ac-services-trivandrum/#ac-repair",
   },
   {
     title: "AC Gas Filling & Shifting in Karamana & South Trivandrum",
     description:
       "Pressure testing, leak checking, refrigerant refilling, and safe AC relocation across Karamana, Poojappura, Nemom, Pappanamcode, Vattiyoorkavu, and Manacaud.",
-    href: "/ac-services-trivandrum#ac-gas-filling",
+    href: "/ac-services-trivandrum/#ac-gas-filling",
   },
   {
     title: "AC Repair & Servicing in Attingal & Venjaramoodu",
     description:
       "Dedicated extended coverage for residential AC repair, gas checking, cleaning, and installation in Attingal, Alamcode, Chirayinkeezhu, Venjaramoodu, and Nedumangad.",
-    href: "/ac-services-trivandrum#areas-we-serve",
+    href: "/ac-services-trivandrum/#areas-we-serve",
   },
   {
     title: "AC Installation & Maintenance in Varkala & Killimanoor",
     description:
       "Reliable AC fitting, uninstallation, shifting, and cooling maintenance across Varkala, Sivagiri, Edava, Killimanoor, Nagaroor, and Madavoor.",
-    href: "/ac-services-trivandrum#ac-installation",
+    href: "/ac-services-trivandrum/#ac-installation",
   },
   {
     title: "Commercial AC Service Across Thiruvananthapuram",
     description:
       "Scheduled AC maintenance and breakdown repair for retail shops, showrooms, clinics, and office spaces around Thampanoor, Palayam, Technopark, and Pattom.",
-    href: "/ac-services-trivandrum#commercial-ac-service",
+    href: "/ac-services-trivandrum/#commercial-ac-service",
   },
 ] as const;
 
@@ -833,3 +903,24 @@ export const AC_TYPES_SUPPORTED = [
       "Floor-standing Tower AC servicing, deep cleaning, refrigerant inspection, repair & installation for halls and shops.",
   },
 ] as const;
+
+export const AC_BRANDS_SUPPORTED = [
+  "Daikin",
+  "LG",
+  "Voltas",
+  "Blue Star",
+  "Samsung",
+  "Carrier",
+  "Panasonic",
+  "Godrej",
+  "Haier",
+  "Lloyd",
+  "Whirlpool",
+] as const;
+
+export const VIDEO_TRANSCRIPT = {
+  malayalam:
+    "അലർജി രോഗങ്ങൾ വിട്ടുമാറുന്നില്ലേ? എങ്കിൽ ശരിയായ ചികിത്സ വേണം — നിങ്ങൾക്കല്ല, നിങ്ങളുടെ എസിക്ക്. അതെ, വിട്ടുമാറാത്ത അലർജി രോഗങ്ങൾക്ക് എസിയും ഒരു കാരണമാകാറുണ്ട്. അതുകൊണ്ടുതന്നെ കൃത്യമായ ഇടവേളകളിൽ നിങ്ങളുടെ എസിക്ക് കൂൾ കെയറിന്റെ മികച്ച സർവീസ് തന്നെ ഉറപ്പാക്കൂ. നിങ്ങളുടെ എസി ഏത് കമ്പനിയും ആയിക്കൊള്ളട്ടെ, ഞങ്ങളുടെ എക്സ്പെർട്ട് ടീം നേരിട്ടെത്തി എസി സർവീസ് ചെയ്യുന്നു — അതും വാറന്റിയോടുകൂടി. കൂൾ കെയർ കൂടെയുള്ളപ്പോൾ ഇനി എസി സർവീസിനായി എന്തിന് മടിക്കണം? കൂൾ കെയർ സർവീസ് ആൻഡ് മെയിന്റനൻസ്, ശ്രീകാര്യം, തിരുവനന്തപുരം. വാട്സ്ആപ്പ് നമ്പർ: 9947505260.",
+  english:
+    "Struggling with persistent allergies? Your air conditioner may need proper care—not just medication. Dust and buildup inside unserviced ACs often trigger allergies, which is why periodic servicing by Cool Care keeps indoor air healthier. Regardless of your AC brand (Samsung, Panasonic, Godrej, Haier, LG, Daikin, Lloyd, Voltas, Blue Star, Carrier, Whirlpool, and more), our expert team visits your doorstep in Thiruvananthapuram with warranty-backed AC service. Cool Care Service & Maintenance, Sreekariyam, Thiruvananthapuram — WhatsApp: +91 99475 05260.",
+} as const;

@@ -1,40 +1,67 @@
 import { BUSINESS_CONFIG } from "@/config/business";
-import { CONFIRMED_MAIN_AREAS, FaqItem, SERVICES } from "@/data/seo-data";
+import {
+  AC_BRANDS_SUPPORTED,
+  CONFIRMED_MAIN_AREAS,
+  FaqItem,
+  SERVICES,
+  VIDEO_TRANSCRIPT,
+} from "@/data/seo-data";
 
 export function buildHvacBusinessSchema() {
+  const hasVerifiedGbpUrl =
+    Boolean(BUSINESS_CONFIG.googleBusinessProfileUrl) &&
+    !BUSINESS_CONFIG.googleBusinessProfileUrl.includes("/maps/search/");
+
+  const areaNames = Array.from(
+    new Set([...CONFIRMED_MAIN_AREAS, "Trivandrum", "Technopark"])
+  );
+
+  const sameAsLinks = [
+    BUSINESS_CONFIG.instagramUrl,
+    ...(hasVerifiedGbpUrl ? [BUSINESS_CONFIG.googleBusinessProfileUrl] : []),
+  ].filter(Boolean);
+
   return {
     "@context": "https://schema.org",
     "@type": "HVACBusiness",
     "@id": `${BUSINESS_CONFIG.siteUrl}/#hvac-business`,
     name: BUSINESS_CONFIG.brandName,
     alternateName: BUSINESS_CONFIG.legalName,
-    url: BUSINESS_CONFIG.siteUrl,
+    url: `${BUSINESS_CONFIG.siteUrl}/`,
     logo: `${BUSINESS_CONFIG.siteUrl}/images/cool-care-logo.png`,
     image: `${BUSINESS_CONFIG.siteUrl}/images/cool-care-og-banner.jpg`,
     description:
-      "Trusted by 5,000+ clients across Thiruvananthapuram (Trivandrum). Cool Care provides AC repair, installation, uninstallation, AC piping services, AC gas filling, AC AMC services, and service & maintenance for Split, Window, Cassette, Ductable, Centralised, and Tower AC systems across all companies.",
+      "Trusted by 5,000+ clients across Thiruvananthapuram (Trivandrum). Cool Care provides doorstep AC repair, installation, uninstallation, AC copper piping, leak-checked R32/R410A/R22 gas filling, and AC AMC for Split, Window, Inverter, Cassette, Ductable, Centralised, and Tower ACs across all companies.",
     slogan: "5,000+ Clients Served • AC Service & Maintenance for All Companies",
     telephone: BUSINESS_CONFIG.phoneHref,
     email: BUSINESS_CONFIG.email,
     priceRange: "$$",
-    sameAs: [BUSINESS_CONFIG.googleBusinessProfileUrl],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: BUSINESS_CONFIG.city,
+      addressRegion: "KL",
+      addressCountry: BUSINESS_CONFIG.country,
+    },
+    ...(sameAsLinks.length > 0 ? { sameAs: sameAsLinks } : {}),
     knowsAbout: [
       "AC repair in Trivandrum",
       "AC service in Thiruvananthapuram",
+      "Inverter AC repair and PCB troubleshooting",
       "Split AC service and deep cleaning",
       "Window AC repair and servicing",
       "Cassette AC service and maintenance",
       "Ductable AC repair and maintenance",
       "Centralised AC service and maintenance",
       "Tower AC service and repair",
-      "AC piping services and copper piping",
+      "AC piping services and concealed copper piping",
       "AC AMC annual maintenance contracts",
-      "AC gas filling and refrigerant leak checking",
+      "AC gas filling and R32 R410A R22 leak checking",
       "AC installation, uninstallation and shifting",
       "All brand AC service and maintenance",
+      ...AC_BRANDS_SUPPORTED.map((brand) => `${brand} AC service and repair in Trivandrum`),
       "AC water leakage and not cooling repair",
     ],
-    areaServed: CONFIRMED_MAIN_AREAS.map((area) => ({
+    areaServed: areaNames.map((area) => ({
       "@type": "AdministrativeArea",
       name: `${area}, Kerala, India`,
     })),
@@ -51,9 +78,14 @@ export function buildHvacBusinessSchema() {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
+          "@id": `${BUSINESS_CONFIG.siteUrl}/ac-services-trivandrum/#${service.id}`,
           name: service.title,
+          serviceType: service.shortTitle,
           description: service.summary,
           url: `${BUSINESS_CONFIG.siteUrl}/ac-services-trivandrum/#${service.id}`,
+          provider: {
+            "@id": `${BUSINESS_CONFIG.siteUrl}/#hvac-business`,
+          },
           areaServed: {
             "@type": "City",
             name: "Thiruvananthapuram",
@@ -149,7 +181,7 @@ export function buildVideoSchema() {
     "@type": "VideoObject",
     name: "Cool Care Service & Maintenance – AC Repair & Service in Thiruvananthapuram",
     description:
-      "Watch Cool Care explain proper AC care, repair, deep cleaning, AC piping, gas filling, and AMC maintenance for Split, Window, Cassette, Ductable, Centralised, and Tower ACs across Thiruvananthapuram (Trivandrum).",
+      "Watch Cool Care explain why periodic AC servicing prevents dust & allergy triggers, covering all AC brands in Thiruvananthapuram (Sreekariyam & across Trivandrum) with warranty-backed doorstep service.",
     thumbnailUrl: [
       `${BUSINESS_CONFIG.siteUrl}/images/cool-care-work-video-poster.jpg`,
     ],
@@ -157,6 +189,7 @@ export function buildVideoSchema() {
     uploadDate: "2026-11-30T14:25:30+05:30",
     duration: "PT47S",
     inLanguage: "ml-IN",
+    transcript: `${VIDEO_TRANSCRIPT.malayalam} ${VIDEO_TRANSCRIPT.english}`,
     publisher: {
       "@id": `${BUSINESS_CONFIG.siteUrl}/#hvac-business`,
     },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { MessageCircle, Phone, CheckCircle2, ShieldCheck } from "lucide-react";
+import { CalendarCheck2, Phone, CheckCircle2, ShieldCheck } from "lucide-react";
 import {
   buildCallUrl,
   buildWhatsAppUrl,
@@ -51,23 +51,23 @@ export function BookingForm({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-sky-200/90 bg-white/95 shadow-xl shadow-[#123B68]/10 backdrop-blur-md">
+    <div className="overflow-hidden rounded-2xl border border-sky-200/90 bg-white/98 shadow-xl shadow-[#123B68]/10">
       {/* Subtle Light-Blue Top Accent Strip */}
       <div className="border-b border-sky-100 bg-gradient-to-r from-[#EAF4FF] via-[#F4F9FF] to-[#EAF4FF] px-5 py-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#123B68] shadow-xs ring-1 ring-sky-200/70">
             <ShieldCheck className="h-3.5 w-3.5 text-[#1FA855]" aria-hidden="true" />
-            <span>Direct WhatsApp Booking</span>
+            <span>Doorstep Service Request</span>
           </span>
           <span className="text-xs font-medium text-slate-600">
             No upfront payment
           </span>
         </div>
-        <h3 className="mt-2.5 text-lg font-bold text-[#123B68] sm:text-xl">
+        <p className="mt-2.5 font-heading text-lg font-bold text-[#123B68] sm:text-xl">
           Book Your AC Technician
-        </h3>
+        </p>
         <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
-          Share your locality &amp; AC issue to message Cool Care directly on WhatsApp.
+          Enter your area &amp; AC issue to confirm technician availability.
         </p>
       </div>
 
@@ -87,6 +87,7 @@ export function BookingForm({
               id={compact ? "hero-name" : "book-name"}
               type="text"
               required
+              suppressHydrationWarning
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Arun Nair"
@@ -105,6 +106,7 @@ export function BookingForm({
               id={compact ? "hero-phone" : "book-phone"}
               type="tel"
               required
+              suppressHydrationWarning
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="e.g. 99475 XXXXX"
@@ -125,13 +127,14 @@ export function BookingForm({
               id={compact ? "hero-location" : "book-location"}
               type="text"
               required
-              list="tvm-localities"
+              suppressHydrationWarning
+              list={compact ? "hero-tvm-localities" : "book-tvm-localities"}
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="Pattom, Kazhakkoottam, Attingal..."
               className="min-h-[44px] w-full rounded-xl border border-sky-200 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#123B68] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#123B68]/15"
             />
-            <datalist id="tvm-localities">
+            <datalist id={compact ? "hero-tvm-localities" : "book-tvm-localities"}>
               {CONFIRMED_MAIN_AREAS.map((area) => (
                 <option key={area} value={area} />
               ))}
@@ -157,6 +160,7 @@ export function BookingForm({
             </label>
             <select
               id={compact ? "hero-service" : "book-service"}
+              suppressHydrationWarning
               value={service}
               onChange={(e) => setService(e.target.value)}
               className="min-h-[44px] w-full rounded-xl border border-sky-200 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#123B68] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#123B68]/15"
@@ -180,6 +184,7 @@ export function BookingForm({
           <input
             id={compact ? "hero-details" : "book-details"}
             type="text"
+            suppressHydrationWarning
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder="e.g. Split AC not cooling, water leaking, 1.5 Ton installation"
@@ -189,10 +194,11 @@ export function BookingForm({
 
         <button
           type="submit"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#1FA855] px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition-all hover:bg-[#178B45] active:scale-[0.99] sm:text-base"
+          suppressHydrationWarning
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#00449E] px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-[#00449E]/20 transition-colors duration-75 hover:bg-[#0A274D] sm:text-base"
         >
-          <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span>Send Booking Request on WhatsApp</span>
+          <CalendarCheck2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span>Request Technician Visit</span>
         </button>
 
         {submittedUrl && (

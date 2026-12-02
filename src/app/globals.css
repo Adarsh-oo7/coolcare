@@ -14,12 +14,11 @@
   --color-whatsapp: #1FA855;
   --color-whatsapp-dark: #178B45;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5.5rem;
   overflow-x: clip;
 }
 
@@ -30,6 +29,12 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+a,
+button,
+summary {
+  touch-action: manipulation;
 }
 
 h1, h2, h3, h4 {

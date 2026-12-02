@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Play, Volume2, CheckCircle2, Film } from "lucide-react";
+import { Play, Volume2, CheckCircle2, Film, Instagram, ChevronDown } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { VIDEO_TRANSCRIPT } from "@/data/seo-data";
 import { CallButton, WhatsAppButton } from "@/components/ActionButtons";
 
 export function VideoShowcase() {
@@ -46,6 +47,7 @@ export function VideoShowcase() {
                   {!hasStarted && (
                     <button
                       type="button"
+                      suppressHydrationWarning
                       onClick={handleStartPlay}
                       aria-label="Play Cool Care AC Service video with sound"
                       className="group absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#0A274D]/55 via-[#0A274D]/15 to-transparent transition-colors hover:bg-[#0A274D]/35 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#FF9B37]"
@@ -94,10 +96,10 @@ export function VideoShowcase() {
 
               <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                 {[
-                  "Split, Window, Cassette, Ductable & Tower AC",
-                  "Service & Maintenance for All Companies",
-                  "AC Piping Services & Annual AMC Plans",
-                  "Direct Call & WhatsApp Booking (+91 99475 05260)",
+                  "Split, Window, Inverter, Cassette, Ductable & Tower AC",
+                  "Warranty-Backed Service for All Companies",
+                  "Dust & Allergy-Trigger Deep Coil Cleaning",
+                  `Direct Call & WhatsApp Booking (${BUSINESS_CONFIG.phoneDisplay})`,
                 ].map((item) => (
                   <li
                     key={item}
@@ -112,7 +114,7 @@ export function VideoShowcase() {
                 ))}
               </ul>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center">
                 <WhatsAppButton
                   label="Book AC Service on WhatsApp"
                   trackingLabel="video_section_whatsapp"
@@ -126,7 +128,30 @@ export function VideoShowcase() {
                   size="lg"
                   className="w-full sm:w-auto"
                 />
+                <a
+                  href={BUSINESS_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-pink-200 bg-white px-5 py-3 text-sm font-semibold text-[#123B68] shadow-xs transition-colors duration-75 hover:border-[#E1306C]/50 hover:bg-pink-50/70 sm:w-auto"
+                >
+                  <Instagram className="h-4.5 w-4.5 shrink-0 text-[#E1306C]" aria-hidden="true" />
+                  <span>{BUSINESS_CONFIG.instagramHandle}</span>
+                </a>
               </div>
+
+              <details className="group mt-5 rounded-2xl border border-sky-100 bg-[#F4F9FF] px-4 py-3">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-[#123B68] hover:text-[#00449E] sm:text-sm">
+                  <span>Read Video Transcript (മലയാളം &amp; English)</span>
+                  <ChevronDown
+                    className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <div className="mt-3 space-y-2 border-t border-sky-200/70 pt-3 text-xs leading-relaxed text-slate-700 sm:text-sm">
+                  <p>{VIDEO_TRANSCRIPT.malayalam}</p>
+                  <p className="text-slate-600">{VIDEO_TRANSCRIPT.english}</p>
+                </div>
+              </details>
             </div>
           </div>
         </div>

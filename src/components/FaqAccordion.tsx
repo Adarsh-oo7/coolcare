@@ -24,7 +24,7 @@ export function FaqAccordion({
     <div>
       {showLanguageFilter && (
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter FAQs by language"
           className="mb-6 flex flex-wrap justify-center gap-2"
         >
@@ -36,8 +36,8 @@ export function FaqAccordion({
             <button
               key={tab.key}
               type="button"
-              role="tab"
-              aria-selected={filter === tab.key}
+              suppressHydrationWarning
+              aria-pressed={filter === tab.key}
               onClick={() => setFilter(tab.key as "all" | "en" | "ml")}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                 filter === tab.key

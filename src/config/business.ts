@@ -27,23 +27,35 @@ export const BUSINESS_CONFIG = {
   country: "IN",
   serviceAreaLabel: "Thiruvananthapuram (Trivandrum) & Nearby Towns",
 
-  // Update with confirmed operating hours before publishing
-  operatingHoursLabel: "Monday – Saturday: 8:30 AM – 7:30 PM | Sunday: By Appointment",
+  // 24/7 service availability (matches Cool Care 24-Hour Service coverage)
+  operatingHoursLabel: "24/7 Available • Emergency & Doorstep AC Support",
   openingHoursSchema: [
     {
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "08:30",
-      closes: "19:30",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: "00:00",
+      closes: "23:59",
     },
   ],
 
-  // Google Business Profile & Analytics (add real links/IDs once active)
+  // Google Business Profile, Social & Analytics (add real links/IDs once active)
   googleBusinessProfileUrl:
     process.env.NEXT_PUBLIC_GBP_URL ||
     "https://www.google.com/maps/search/?api=1&query=Cool+Care+AC+Service+Thiruvananthapuram",
   googleReviewUrl:
     process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ||
     "https://www.google.com/maps/search/?api=1&query=Cool+Care+AC+Service+Thiruvananthapuram",
+  instagramUrl:
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL ||
+    "https://www.instagram.com/cool_care_tvm/",
+  instagramHandle: "@cool_care_tvm",
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "",
 
   // Default pre-filled WhatsApp booking message

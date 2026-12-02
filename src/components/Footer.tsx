@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, MessageCircle, Mail, Clock, MapPin } from "lucide-react";
+import { Phone, MessageCircle, Mail, Clock, MapPin, Instagram } from "lucide-react";
 import {
   BUSINESS_CONFIG,
   buildCallUrl,
@@ -12,15 +12,16 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-sky-300/70 bg-gradient-to-b from-[#DCEEFF] to-[#CCE5FF] pb-24 text-slate-700 md:pb-10">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-[#125EC0]/40 bg-gradient-to-b from-[#0A274D] to-[#071D3B] pb-24 text-sky-100/90 md:pb-10">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand Column */}
-          <div>
+          <div className="lg:col-span-4">
             <Link
               href="/"
+              prefetch
               aria-label="Cool Care Home"
-              className="inline-flex rounded-xl bg-gradient-to-r from-[#00449E] to-[#123B68] px-3.5 py-2 shadow-sm"
+              className="inline-flex items-center transition-opacity duration-75 hover:opacity-90"
             >
               <Image
                 src="/images/cool-care-logo.png"
@@ -30,28 +31,31 @@ export function Footer() {
                 className="h-10 w-auto"
               />
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-slate-600">
-              Cool Care provides reliable residential and commercial AC repair,
-              split &amp; window AC servicing, deep cleaning, gas filling,
-              installation, and AC shifting across Thiruvananthapuram (Trivandrum)
-              and nearby towns.
+            <p className="mt-3.5 max-w-sm text-sm leading-relaxed text-sky-100/80">
+              Trusted by {BUSINESS_CONFIG.clientsServed} homes &amp; businesses across
+              Thiruvananthapuram. 24/7 doorstep AC repair, deep cleaning, gas filling,
+              copper piping, installation, shifting &amp; AMC for all AC brands.
             </p>
-            <p className="mt-3 text-xs font-medium text-[#123B68]/80">
-              Doorstep service-area AC technicians across supported localities.
-            </p>
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+              <Clock className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+              <span>24/7 Doorstep AC Support</span>
+            </div>
           </div>
 
           {/* Internal Links — Services */}
-          <div>
-            <h2 className="text-base font-bold text-[#123B68]">AC Services</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+          <div className="lg:col-span-3">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+              AC Services
+            </h2>
+            <ul className="mt-3.5 space-y-2 text-sm">
               {SERVICES.map((service) => (
                 <li key={service.id}>
                   <Link
-                    href={`/ac-services-trivandrum#${service.id}`}
-                    className="text-slate-600 transition-colors hover:text-[#00449E]"
+                    href={`/ac-services-trivandrum/#${service.id}`}
+                    prefetch
+                    className="text-sky-100/80 transition-colors duration-75 hover:text-[#00D8F5]"
                   >
-                    {service.title}
+                    {service.shortTitle}
                   </Link>
                 </li>
               ))}
@@ -59,44 +63,38 @@ export function Footer() {
           </div>
 
           {/* Confirmed Service Locations */}
-          <div>
-            <h2 className="text-base font-bold text-[#123B68]">
-              Main Service Areas
+          <div className="lg:col-span-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+              Key Areas
             </h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-slate-600">
-              {CONFIRMED_MAIN_AREAS.map((area) => (
-                <li key={area} className="flex items-center gap-1.5">
-                  <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#00449E]"
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">{area}</span>
+            <ul className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-sky-100/80 sm:grid-cols-1">
+              {CONFIRMED_MAIN_AREAS.slice(0, 8).map((area) => (
+                <li key={area} className="truncate">
+                  {area}
                 </li>
               ))}
             </ul>
             <Link
-              href="/ac-services-trivandrum#areas-we-serve"
-              className="mt-4 inline-block text-xs font-bold text-[#00449E] underline decoration-[#FF9B37] decoration-2 underline-offset-4 hover:text-[#123B68]"
+              href="/ac-services-trivandrum/#areas-we-serve"
+              prefetch
+              className="mt-3.5 inline-block text-xs font-bold text-[#00D8F5] transition-colors duration-75 hover:text-white"
             >
-              View all Thiruvananthapuram localities &rarr;
+              All 100+ localities &rarr;
             </Link>
           </div>
 
           {/* Contact & Quick Navigation */}
-          <div>
-            <h2 className="text-base font-bold text-[#123B68]">
-              Contact &amp; Booking
+          <div className="lg:col-span-3">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+              Contact 24/7
             </h2>
-            <ul className="mt-4 space-y-3 text-sm">
+            <ul className="mt-3.5 space-y-2.5 text-sm">
               <li>
                 <a
                   href={buildCallUrl()}
-                  className="flex items-start gap-2.5 font-semibold text-[#123B68] hover:text-[#00449E]"
+                  className="inline-flex items-center gap-2.5 font-semibold text-white transition-colors duration-75 hover:text-[#00D8F5]"
                 >
-                  <Phone
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9B37]"
-                    aria-hidden="true"
-                  />
+                  <Phone className="h-4 w-4 shrink-0 text-[#00D8F5]" aria-hidden="true" />
                   <span>{BUSINESS_CONFIG.phoneDisplay}</span>
                 </a>
               </li>
@@ -105,65 +103,67 @@ export function Footer() {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-2.5 font-semibold text-[#15803D] hover:underline"
+                  className="inline-flex items-center gap-2.5 font-semibold text-emerald-300 transition-colors duration-75 hover:text-emerald-200"
                 >
-                  <MessageCircle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#1FA855]"
-                    aria-hidden="true"
-                  />
-                  <span>Book AC Service on WhatsApp</span>
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>WhatsApp Booking</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BUSINESS_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 text-sky-100/90 transition-colors duration-75 hover:text-pink-300"
+                >
+                  <Instagram className="h-4 w-4 shrink-0 text-pink-400" aria-hidden="true" />
+                  <span>{BUSINESS_CONFIG.instagramHandle}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${BUSINESS_CONFIG.email}`}
-                  className="flex items-start gap-2.5 break-all text-slate-600 hover:text-[#123B68]"
+                  className="flex items-start gap-2.5 text-xs text-sky-100/80 transition-colors duration-75 hover:text-white"
                 >
-                  <Mail
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#00449E]"
-                    aria-hidden="true"
-                  />
-                  <span>{BUSINESS_CONFIG.email}</span>
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#00D8F5]" aria-hidden="true" />
+                  <span className="break-all">{BUSINESS_CONFIG.email}</span>
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 text-slate-600">
-                <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#00449E]"
-                  aria-hidden="true"
-                />
+              <li className="flex items-start gap-2.5 text-xs text-sky-100/75">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#00D8F5]" aria-hidden="true" />
                 <span>{BUSINESS_CONFIG.serviceAreaLabel}</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-slate-600">
-                <Clock
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#00449E]"
-                  aria-hidden="true"
-                />
-                <span>{BUSINESS_CONFIG.operatingHoursLabel}</span>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Copyright & 2-Page Links */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-sky-200/80 pt-6 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-5 text-center text-xs text-sky-200/75 sm:flex-row sm:text-left">
           <p>
-            &copy; {currentYear} {BUSINESS_CONFIG.legalName}. Serving{" "}
+            &copy; {currentYear} {BUSINESS_CONFIG.legalName}.{" "}
             {BUSINESS_CONFIG.city} ({BUSINESS_CONFIG.alternateCityName}), Kerala.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium text-slate-600">
-            <Link href="/" className="hover:text-[#123B68]">
-              Home (AC Service Trivandrum)
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium text-sky-100/85">
+            <Link href="/" prefetch className="hover:text-white">
+              Home
             </Link>
-            <Link href="/ac-services-trivandrum" className="hover:text-[#123B68]">
-              AC Services &amp; Areas
+            <Link href="/ac-services-trivandrum/" prefetch className="hover:text-white">
+              Services &amp; Areas
+            </Link>
+            <Link
+              href="/ac-services-trivandrum/#ac-troubleshooting"
+              prefetch
+              className="hover:text-white"
+            >
+              Troubleshooting
             </Link>
             <a
               href={BUSINESS_CONFIG.googleBusinessProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#123B68]"
+              className="hover:text-white"
             >
-              Google Maps Profile
+              Google Maps
             </a>
           </div>
         </div>

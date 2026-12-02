@@ -43,7 +43,7 @@ export function CallButton({
       href={buildCallUrl()}
       onClick={() => trackConversion("phone_click", { label: trackingLabel })}
       aria-label={`${label} Cool Care at ${BUSINESS_CONFIG.phoneDisplay}`}
-      className={`inline-flex items-center justify-center rounded-xl font-semibold transition-all duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123B68] ${variantClasses} ${sizeClasses} ${className}`}
+      className={`inline-flex items-center justify-center rounded-xl font-semibold transition-colors duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123B68] ${variantClasses} ${sizeClasses} ${className}`}
     >
       <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span className="truncate">{label}</span>
@@ -99,7 +99,7 @@ export function WhatsAppButton({
           location,
         })
       }
-      className={`inline-flex items-center justify-center rounded-xl font-semibold transition-all duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FA855] ${variantClasses} ${sizeClasses} ${className}`}
+      className={`inline-flex items-center justify-center rounded-xl font-semibold transition-colors duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FA855] ${variantClasses} ${sizeClasses} ${className}`}
     >
       <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span className="truncate">{label}</span>

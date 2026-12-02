@@ -37,8 +37,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/cool-care-og-banner.jpg",
-        width: 1200,
-        height: 410,
+        width: 1024,
+        height: 341,
         alt: "Cool Care Service & Maintenance – AC Repair & Service in Thiruvananthapuram",
       },
     ],
@@ -67,7 +67,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -101,7 +101,7 @@ export default function RootLayout({
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '${BUSINESS_CONFIG.gaMeasurementId}', { page_path: window.location.pathname });
+                gtag('config', ${JSON.stringify(BUSINESS_CONFIG.gaMeasurementId)}, { page_path: window.location.pathname });
               `}
             </Script>
           </>
