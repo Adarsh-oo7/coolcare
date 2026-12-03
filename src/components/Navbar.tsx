@@ -39,7 +39,7 @@ export function Navbar() {
       label: "Areas",
     },
     {
-      href: isHome ? "#faqs" : "#service-faqs",
+      href: isHome ? "#faqs" : "/#faqs",
       label: "FAQs",
     },
   ];

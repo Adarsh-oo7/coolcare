@@ -21,17 +21,14 @@ import {
   COVERAGE_TABLE_ROWS,
   SERVICE_PROCESS_STEPS,
   SERVICES,
-  SERVICES_FAQS,
 } from "@/data/seo-data";
 import {
-  buildFaqSchema,
   buildServicesBreadcrumbSchema,
   buildWebPageSchema,
 } from "@/lib/schema";
 import { CallButton, WhatsAppButton } from "@/components/ActionButtons";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { LocalityExplorer } from "@/components/LocalityExplorer";
-import { FaqAccordion } from "@/components/FaqAccordion";
 import { BookingForm } from "@/components/BookingForm";
 import { QuickRepairChecklist } from "@/components/QuickRepairChecklist";
 
@@ -85,7 +82,6 @@ export const metadata: Metadata = {
 
 export default function AcServicesTrivandrumPage() {
   const breadcrumbSchema = buildServicesBreadcrumbSchema();
-  const faqSchema = buildFaqSchema(SERVICES_FAQS);
   const webPageSchema = buildWebPageSchema({
     url: `${BUSINESS_CONFIG.siteUrl}/ac-services-trivandrum/`,
     name: SERVICES_TITLE,
@@ -101,10 +97,6 @@ export default function AcServicesTrivandrumPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* 1. SERVICES GUIDE HEADER — Authoritative Deep-Navy Banner */}
@@ -190,31 +182,34 @@ export default function AcServicesTrivandrumPage() {
       >
         <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
           <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible">
-            {SERVICES.map((service) => (
-              <a
-                key={service.id}
-                href={`#${service.id}`}
-                className="shrink-0 rounded-lg border border-slate-200 bg-[#F8FBFF] px-3 py-1.5 text-xs font-semibold text-[#0A274D] transition-colors duration-75 hover:border-[#0A4DA3] hover:bg-[#EAF4FF] hover:text-[#0A4DA3] sm:text-sm"
-              >
-                {service.shortTitle}
-              </a>
-            ))}
+            <a
+              href="#services-list"
+              className="shrink-0 rounded-lg border border-slate-200 bg-[#F8FBFF] px-3.5 py-1.5 text-xs font-semibold text-[#0A274D] transition-colors duration-75 hover:border-[#0A4DA3] hover:bg-[#EAF4FF] hover:text-[#0A4DA3] sm:text-sm"
+            >
+              All 8 Services
+            </a>
             <a
               href="#ac-troubleshooting"
-              className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0A4DA3] transition-colors duration-75 hover:border-[#0A4DA3] hover:bg-[#F4F8FC] sm:text-sm"
+              className="shrink-0 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0A4DA3] transition-colors duration-75 hover:border-[#0A4DA3] hover:bg-[#F4F8FC] sm:text-sm"
             >
               AC Problems Guide
             </a>
             <a
               href="#areas-we-serve"
-              className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0A4DA3] transition-colors duration-75 hover:border-[#0A4DA3] hover:bg-[#F4F8FC] sm:text-sm"
+              className="shrink-0 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0A4DA3] transition-colors duration-75 hover:border-[#0A4DA3] hover:bg-[#F4F8FC] sm:text-sm"
             >
-              Service Areas
+              100+ Service Areas
+            </a>
+            <a
+              href="#book-now"
+              className="shrink-0 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0A4DA3] transition-colors duration-75 hover:border-[#0A4DA3] hover:bg-[#F4F8FC] sm:text-sm"
+            >
+              Book Service
             </a>
             <Link
               href="/"
               prefetch
-              className="ml-auto shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#0A274D] transition-colors duration-75 hover:bg-slate-100 sm:text-sm"
+              className="ml-auto shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-[#0A274D] transition-colors duration-75 hover:bg-slate-100 sm:text-sm"
             >
               &larr; Home
             </Link>
@@ -277,8 +272,8 @@ export default function AcServicesTrivandrumPage() {
       </section>
 
       {/* 2. DETAILED H2 SERVICE SECTIONS */}
-      <section className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl space-y-10 px-4 sm:space-y-12 sm:px-6 lg:px-8">
+      <section id="services-list" className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl space-y-8 px-4 sm:space-y-10 sm:px-6 lg:px-8">
           {SERVICES.map((service, index) => {
             const isEven = index % 2 === 1;
             return (
@@ -307,7 +302,7 @@ export default function AcServicesTrivandrumPage() {
 
                   {/* Content Column */}
                   <div
-                    className={`flex min-w-0 flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:p-10 ${
+                    className={`flex min-w-0 flex-col justify-between p-5 sm:p-7 lg:col-span-7 lg:p-8 ${
                       isEven ? "lg:order-1" : ""
                     }`}
                   >
@@ -317,22 +312,19 @@ export default function AcServicesTrivandrumPage() {
                         <span>Service 0{index + 1}</span>
                       </div>
 
-                      <h2 className="mt-2.5 text-xl font-bold tracking-tight text-[#0A274D] sm:text-2xl lg:text-3xl">
+                      <h2 className="mt-2 text-xl font-bold tracking-tight text-[#0A274D] sm:text-2xl">
                         {service.title}
                       </h2>
 
-                      <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                        {service.detailedIntro}
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        {service.summary}
                       </p>
 
-                      <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                        What&apos;s Included
-                      </h3>
-                      <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                         {service.includes.map((point) => (
                           <li
                             key={point}
-                            className="flex items-start gap-2 text-sm text-slate-700"
+                            className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 sm:text-sm"
                           >
                             <CheckCircle2
                               className="mt-0.5 h-4 w-4 shrink-0 text-[#1FA855]"
@@ -342,32 +334,20 @@ export default function AcServicesTrivandrumPage() {
                           </li>
                         ))}
                       </ul>
-
-                      <p className="mt-5 flex items-start gap-2 rounded-lg border border-slate-200/80 bg-[#F8FBFF] px-4 py-3 text-xs font-medium text-[#0A274D] sm:text-sm">
-                        <MapPin
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0A4DA3]"
-                          aria-hidden="true"
-                        />
-                        <span>{service.localNote}</span>
-                      </p>
                     </div>
 
-                    <div className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
                       <WhatsAppButton
-                        label={`Book ${service.shortTitle} on WhatsApp`}
+                        label={`Book ${service.shortTitle}`}
                         message={service.whatsappPrompt}
                         trackingLabel={`services_page_${service.id}_whatsapp`}
                         service={service.shortTitle}
                         size="md"
                         className="w-full sm:w-auto"
                       />
-                      <CallButton
-                        label="Call to Enquire"
-                        trackingLabel={`services_page_${service.id}_call`}
-                        variant="outline"
-                        size="md"
-                        className="w-full sm:w-auto"
-                      />
+                      <span className="text-xs font-medium text-slate-500">
+                        Upfront quote before repair
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -397,28 +377,26 @@ export default function AcServicesTrivandrumPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {COMMON_PROBLEMS.map((item) => (
               <article
                 key={item.id}
                 id={item.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5"
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4"
               >
                 <div>
-                  <h3 className="text-base font-bold text-[#0A274D]">
+                  <h3 className="text-sm font-bold text-[#0A274D] sm:text-base">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
-                    <strong className="font-semibold text-slate-800">Symptom:</strong>{" "}
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600">
                     {item.symptom}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                    <strong className="font-semibold text-[#0A4DA3]">How we help:</strong>{" "}
+                  <p className="mt-1.5 line-clamp-2 text-xs font-medium leading-relaxed text-[#0A4DA3]">
                     {item.action}
                   </p>
                 </div>
 
-                <div className="mt-4 border-t border-slate-100 pt-3.5">
+                <div className="mt-3.5 border-t border-slate-100 pt-3">
                   <WhatsAppButton
                     label="Report This Issue"
                     message={item.whatsappPrompt}
@@ -568,28 +546,7 @@ export default function AcServicesTrivandrumPage() {
         </div>
       </section>
 
-      {/* 5. SERVICE-SPECIFIC FAQS */}
-      <section
-        id="service-faqs"
-        className="border-t border-slate-200 bg-white py-14 sm:py-20"
-      >
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
-              Service FAQs
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
-              AC Maintenance, Gas Filling &amp; Shifting Questions
-            </h2>
-          </div>
-
-          <div className="mt-8">
-            <FaqAccordion items={SERVICES_FAQS} />
-          </div>
-        </div>
-      </section>
-
-      {/* 6. BOOKING FORM & CONTACT SECTION */}
+      {/* 5. BOOKING FORM & CONTACT SECTION */}
       <section
         id="book-now"
         className="border-t border-slate-200 bg-[#F4F8FC] py-14 sm:py-20"

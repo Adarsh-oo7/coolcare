@@ -7,11 +7,6 @@ import {
   MapPin,
   Star,
   ExternalLink,
-  Home,
-  Building2,
-  ThermometerSnowflake,
-  Droplets,
-  Wrench,
   Clock,
   Phone,
   Mail,
@@ -21,9 +16,7 @@ import { BUSINESS_CONFIG } from "@/config/business";
 import {
   CONFIRMED_MAIN_AREAS,
   COVERAGE_TABLE_ROWS,
-  CUSTOMER_INTENTS,
   HOME_FAQS,
-  SERVICE_PROCESS_STEPS,
   SERVICES,
   TRUST_STATS,
   WHY_CHOOSE_POINTS,
@@ -145,7 +138,10 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="mt-4 text-3xl font-bold leading-[1.15] tracking-tight text-[#0A274D] sm:text-4xl lg:text-[2.85rem]">
+              <h1 className="mt-4 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0A274D] sm:text-4xl lg:text-[2.75rem]">
+                <span className="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-[#00449E] sm:text-sm">
+                  AC Service &amp; Repair in Thiruvananthapuram
+                </span>
                 Stay Cool. We&apos;ve Got Your{" "}
                 <span className="text-[#0A4DA3]">Comfort Covered.</span>
               </h1>
@@ -238,64 +234,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. QUICK DIAGNOSTIC PATHS & CHECKLIST */}
-      <section className="border-b border-slate-200 bg-[#F4F8FC] py-12 sm:py-16">
+      {/* 2. QUICK REPAIR CHECKLIST */}
+      <section className="border-b border-slate-200 bg-[#F4F8FC] py-6 sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-5 md:grid-cols-3">
-            {CUSTOMER_INTENTS.map((intent, idx) => (
-              <div
-                key={intent.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6"
-              >
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00449E]">
-                    {idx === 0 && (
-                      <ThermometerSnowflake className="h-4 w-4 text-[#0A4DA3]" aria-hidden="true" />
-                    )}
-                    {idx === 1 && (
-                      <Droplets className="h-4 w-4 text-[#0A4DA3]" aria-hidden="true" />
-                    )}
-                    {idx === 2 && (
-                      <Wrench className="h-4 w-4 text-[#0A4DA3]" aria-hidden="true" />
-                    )}
-                    <span>{intent.eyebrow}</span>
-                  </div>
-                  <h2 className="mt-2.5 text-lg font-bold text-[#0A274D]">
-                    {intent.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {intent.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 border-t border-slate-100 pt-4">
-                  <Link
-                    href={intent.href}
-                    prefetch
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A4DA3] hover:text-[#0A274D]"
-                  >
-                    <span>{intent.ctaLabel}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <QuickRepairChecklist className="mt-6" />
+          <QuickRepairChecklist />
         </div>
       </section>
 
-      {/* 3. SERVICES OVERVIEW — EDITORIAL PHOTO + SPECIALIZED ROW */}
-      <section id="services" className="bg-white py-14 sm:py-20">
+      {/* 3. SERVICES OVERVIEW — 4 PHOTO CARDS + COMPACT SPECIALIZED LINKS */}
+      <section id="services" className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-end">
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-slate-200 pb-5 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
-                Complete AC Solutions
+                Our Services
               </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
-                AC Repair, Cleaning, Gas Filling &amp; Installation in Trivandrum
+              <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
+                AC Repair, Cleaning, Gas Filling &amp; Installation
               </h2>
             </div>
             <Link
@@ -303,13 +258,13 @@ export default function HomePage() {
               prefetch
               className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#0A4DA3] hover:text-[#0A274D]"
             >
-              <span>View all service specs &amp; brands</span>
+              <span>Full service guide &amp; 11 brands</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
           {/* 4 Core Services with Real Photography */}
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featuredServices.map((service) => (
               <Link
                 key={service.id}
@@ -322,24 +277,24 @@ export default function HomePage() {
                     src={service.image}
                     alt={service.imageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className={`object-cover ${service.imageFocalClass ?? "object-center"}`}
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between p-4">
                   <div>
                     <div className="flex items-center gap-2 text-[#0A4DA3]">
-                      <ServiceIcon name={service.iconName} className="h-4.5 w-4.5" />
-                      <h3 className="text-base font-bold text-[#0A274D] group-hover:text-[#0A4DA3] sm:text-lg">
+                      <ServiceIcon name={service.iconName} className="h-4 w-4 shrink-0" />
+                      <h3 className="text-base font-bold text-[#0A274D] group-hover:text-[#0A4DA3]">
                         {service.shortTitle}
                       </h3>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                       {service.summary}
                     </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0A4DA3]">
-                    <span>See {service.shortTitle} checklist</span>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#0A4DA3]">
+                    <span>See details</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
@@ -347,41 +302,35 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* 4 Specialized Services Row */}
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 4 Specialized Services — Compact Quick Strip */}
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {specializedServices.map((service) => (
               <Link
                 key={service.id}
                 href={`/ac-services-trivandrum/#${service.id}`}
                 prefetch
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F8FBFF] p-5 transition-colors duration-75 hover:border-[#0A4DA3]/50 hover:bg-white"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FBFF] px-4 py-3.5 transition-colors duration-75 hover:border-[#0A4DA3]/50 hover:bg-white"
               >
-                <div>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#0A4DA3] ring-1 ring-slate-200">
-                    <ServiceIcon name={service.iconName} className="h-4.5 w-4.5" />
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#0A4DA3] ring-1 ring-slate-200">
+                    <ServiceIcon name={service.iconName} className="h-4 w-4" />
                   </div>
-                  <h3 className="mt-3.5 text-base font-bold text-[#0A274D] group-hover:text-[#0A4DA3]">
+                  <h3 className="truncate text-sm font-bold text-[#0A274D] group-hover:text-[#0A4DA3]">
                     {service.shortTitle}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                    {service.summary}
-                  </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0A4DA3]">
-                  <span>View details</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#0A4DA3]" aria-hidden="true" />
               </Link>
             ))}
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-8 text-center">
             <Link
               href="/ac-services-trivandrum/"
               prefetch
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#0A274D] px-6 text-sm font-semibold text-white transition-colors duration-75 hover:bg-[#0A4DA3] sm:w-auto sm:text-base"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0A274D] px-6 text-sm font-semibold text-white transition-colors duration-75 hover:bg-[#0A4DA3] sm:w-auto"
             >
-              <span>Explore Full Service Guide, Brands &amp; Areas</span>
+              <span>Explore Full Service Guide, Troubleshooting &amp; Brands</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
@@ -391,26 +340,25 @@ export default function HomePage() {
       {/* 3B. OFFICIAL COOL CARE VIDEO SHOWCASE */}
       <VideoShowcase />
 
-      {/* 4. WHY CHOOSE COOL CARE & 3-STEP WORKFLOW */}
-      <section className="bg-white py-14 sm:py-20">
+      {/* 4. WHY CHOOSE COOL CARE & GOOGLE FEEDBACK */}
+      <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left: Editorial Narrative + Photo */}
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left: Photo + Short Intro + Google Review CTA */}
             <div className="min-w-0 lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
-                Why Cool Care
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" aria-hidden="true" />
+                <span>Why Cool Care • 5,000+ Clients</span>
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
                 Honest Diagnosis &amp; Dependable Local AC Service
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                When your AC stops cooling in Kerala&apos;s heat, you want clear answers
-                and lasting workmanship—not guesswork or hidden charges. Having served
-                over <strong className="font-semibold text-[#0A274D]">5,000+ homes and businesses</strong>,
-                Cool Care focuses on transparent, 24/7 support across Thiruvananthapuram.
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                Clear inspection findings and upfront charges before any repair—supporting
+                homes and commercial spaces 24/7 across Thiruvananthapuram.
               </p>
 
-              <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+              <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
                     src="/images/ac-deep-cleaning-service.jpg"
@@ -422,35 +370,26 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-4 border-t border-slate-200 pt-5">
-                <div>
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#0A274D]">
-                    <Home className="h-4 w-4 text-[#0A4DA3]" aria-hidden="true" />
-                    <span>Residential Homes</span>
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Houses, flats &amp; villas: split or window repair, cleaning, gas filling &amp; shifting.
-                  </p>
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#0A274D]">
-                    <Building2 className="h-4 w-4 text-[#0A4DA3]" aria-hidden="true" />
-                    <span>Commercial Spaces</span>
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Offices, shops &amp; clinics: Cassette, Ductable, Centralised &amp; Tower AC care.
-                  </p>
-                </div>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <a
+                  href={BUSINESS_CONFIG.googleReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#0A274D] px-4 text-sm font-semibold text-white transition-colors duration-75 hover:bg-[#0A4DA3]"
+                >
+                  <span>View / Leave a Google Review</span>
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
               </div>
             </div>
 
-            {/* Right: 6 Structured Benefits + 3-Step Workflow */}
+            {/* Right: 6 Structured Benefits */}
             <div className="min-w-0 lg:col-span-7">
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2">
                 {WHY_CHOOSE_POINTS.map((item, idx) => (
                   <div
                     key={item.title}
-                    className="border-t border-slate-200 pt-4"
+                    className="border-t border-slate-200 pt-3.5"
                   >
                     <span className="text-xs font-bold text-[#0A4DA3]">
                       0{idx + 1}
@@ -458,32 +397,11 @@ export default function HomePage() {
                     <h3 className="mt-1 text-base font-bold text-[#0A274D]">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-slate-600">
                       {item.description}
                     </p>
                   </div>
                 ))}
-              </div>
-
-              <div className="mt-10 rounded-xl border border-slate-200 bg-[#F4F8FC] p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
-                  How Our Service Visit Works
-                </p>
-                <div className="mt-4 grid gap-5 sm:grid-cols-3">
-                  {SERVICE_PROCESS_STEPS.map((item) => (
-                    <div key={item.step}>
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0A274D] text-xs font-bold text-white">
-                        {item.step}
-                      </span>
-                      <h4 className="mt-2.5 text-sm font-bold text-[#0A274D]">
-                        {item.title}
-                      </h4>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                        {item.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
           </div>
@@ -493,7 +411,7 @@ export default function HomePage() {
       {/* 5. SERVICE ZONES COVERAGE */}
       <section
         id="service-areas"
-        className="border-y border-slate-200 bg-[#F4F8FC] py-14 sm:py-16"
+        className="border-y border-slate-200 bg-[#F4F8FC] py-12 sm:py-14"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
@@ -501,10 +419,10 @@ export default function HomePage() {
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
                 Service Coverage
               </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
+              <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
                 AC Service Across All Locations in Thiruvananthapuram District
               </h2>
-              <p className="mt-2 text-sm text-slate-600 sm:text-base">
+              <p className="mt-1.5 text-sm text-slate-600">
                 Complete district-wide doorstep coverage across{" "}
                 <strong className="font-semibold text-[#0A274D]">
                   {CONFIRMED_MAIN_AREAS.slice(1).join(", ")}
@@ -522,142 +440,54 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {COVERAGE_TABLE_ROWS.map((row) => (
               <Link
                 key={row.zone}
                 href="/ac-services-trivandrum/#areas-we-serve"
                 prefetch
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 transition-colors duration-75 hover:border-[#0A4DA3]/50"
+                className="group rounded-xl border border-slate-200 bg-white p-4 transition-colors duration-75 hover:border-[#0A4DA3]/50"
               >
-                <div>
-                  <div className="flex items-center gap-2 text-[#0A4DA3]">
-                    <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <h3 className="text-sm font-bold text-[#0A274D] group-hover:text-[#0A4DA3]">
-                      {row.zone}
-                    </h3>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                    {row.primaryHubs}
-                  </p>
-                  <p className="mt-2 text-[11px] font-medium text-slate-500">
-                    {row.serviceHighlight}
-                  </p>
+                <div className="flex items-center gap-2 text-[#0A4DA3]">
+                  <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <h3 className="text-sm font-bold text-[#0A274D] group-hover:text-[#0A4DA3]">
+                    {row.zone}
+                  </h3>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#0A4DA3]">
-                  <span>Check wards</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  {row.primaryHubs}
+                </p>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. TRUST & GOOGLE BUSINESS FEEDBACK */}
-      <section className="bg-white py-14 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-slate-200 bg-[#F8FBFF] p-6 sm:p-10">
-            <div className="grid items-center gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
-                  <Star
-                    className="h-3.5 w-3.5 fill-amber-400 text-amber-500"
-                    aria-hidden="true"
-                  />
-                  <span>5,000+ Clients Served • Google Feedback</span>
-                </p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
-                  Trusted by Homes &amp; Businesses Across Trivandrum
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                  Cool Care has built its reputation across Thiruvananthapuram through
-                  clean workmanship, clear explanations before repair, and transparent
-                  service charges. Share your genuine experience on Google Business Profile.
-                </p>
-
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                  <a
-                    href={BUSINESS_CONFIG.googleReviewUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0A274D] px-5 text-sm font-semibold text-white transition-colors duration-75 hover:bg-[#0A4DA3] sm:w-auto"
-                  >
-                    <span>View / Leave a Google Review</span>
-                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
-                  <WhatsAppButton
-                    label="Ask About Your AC Issue"
-                    trackingLabel="reviews_section_whatsapp"
-                    variant="outline"
-                    size="md"
-                    className="w-full sm:w-auto"
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-3.5 sm:grid-cols-2 lg:col-span-5">
-                {[
-                  {
-                    label: "5,000+ Completed Visits",
-                    text: "Hands-on experience across split, window, and commercial ACs.",
-                  },
-                  {
-                    label: "Before-Repair Clarity",
-                    text: "Findings explained clearly before replacing parts or refilling gas.",
-                  },
-                  {
-                    label: "Leak-First Gas Filling",
-                    text: "Manifold gauge pressure check and leak tracing before charging.",
-                  },
-                  {
-                    label: "English & മലയാളം",
-                    text: `Speak directly at ${BUSINESS_CONFIG.phoneDisplay} in English or Malayalam.`,
-                  },
-                ].map((card) => (
-                  <div
-                    key={card.label}
-                    className="rounded-xl border border-slate-200 bg-white p-4"
-                  >
-                    <p className="text-sm font-bold text-[#0A274D]">{card.label}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                      {card.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. FREQUENTLY ASKED QUESTIONS (ENGLISH + MALAYALAM) */}
-      <section id="faqs" className="border-t border-slate-200 bg-[#F4F8FC] py-14 sm:py-20">
+      {/* 6. FREQUENTLY ASKED QUESTIONS (ENGLISH + MALAYALAM) */}
+      <section id="faqs" className="border-t border-slate-200 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
               FAQs • English &amp; മലയാളം
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
-              Frequently Asked Questions About AC Service in Trivandrum
+              Frequently Asked Questions
             </h2>
-            <p className="mt-3 text-sm text-slate-600 sm:text-base">
-              Common questions about home AC repair, gas filling, cleaning, and service
-              areas across Thiruvananthapuram (വീട്ടിൽ AC സർവീസ് &amp; എസി റിപ്പയർ
-              തിരുവനന്തപുരം).
+            <p className="mt-2 text-sm text-slate-600">
+              Quick answers on home AC service, gas filling &amp; repair in Trivandrum (വീട്ടിൽ AC സർവീസ്).
             </p>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-7">
             <FaqAccordion items={HOME_FAQS} showLanguageFilter />
           </div>
         </div>
       </section>
 
-      {/* 8. BOTTOM CONTACT & SERVICE-AREA MAP */}
+      {/* 7. BOTTOM CONTACT & SERVICE-AREA MAP */}
       <section
         id="contact-map"
-        className="border-t border-slate-200 bg-white py-14 sm:py-16"
+        className="border-t border-slate-200 bg-[#F4F8FC] py-12 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">

@@ -60,7 +60,7 @@ export function VideoShowcase() {
                       </span>
                       <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#0A274D]/90 px-3.5 py-1.5 text-xs font-semibold text-white">
                         <Volume2 className="h-3.5 w-3.5 text-[#00D8F5]" aria-hidden="true" />
-                        <span>Play Video (0:47)</span>
+                        <span>Watch AC Service Reel (0:47)</span>
                       </span>
                     </button>
                   )}

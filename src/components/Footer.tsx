@@ -149,10 +149,23 @@ export function Footer() {
 
         {/* Bottom Copyright & 2-Page Links */}
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-5 text-center text-xs text-sky-200/75 sm:flex-row sm:text-left">
-          <p>
-            &copy; {currentYear} {BUSINESS_CONFIG.legalName}.{" "}
-            {BUSINESS_CONFIG.city} ({BUSINESS_CONFIG.alternateCityName}), Kerala.
-          </p>
+          <div>
+            <p>
+              &copy; {currentYear} {BUSINESS_CONFIG.legalName}.{" "}
+              {BUSINESS_CONFIG.city} ({BUSINESS_CONFIG.alternateCityName}), Kerala.
+            </p>
+            <p className="mt-1">
+              Powered by{" "}
+              <a
+                href="https://www.digitalproductsolutions.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-sky-100 underline decoration-white/30 underline-offset-2 transition-colors duration-75 hover:text-white"
+              >
+                Digital Product Solutions
+              </a>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium text-sky-100/85">
             <Link href="/" prefetch className="hover:text-white">
               Home

@@ -155,7 +155,7 @@ export const SERVICES: ServiceItem[] = [
       "Available for home AC repair in Trivandrum, Pattom, Kowdiar, Kazhakkoottam, Karamana, Attingal, and nearby areas.",
     whatsappPrompt:
       "Hi Cool Care, I need AC repair service in Thiruvananthapuram. My AC issue is: ",
-    image: "/images/istockphoto-2211719481-612x612.jpg",
+    image: "/images/ac-repair-trivandrum.jpg",
     imageAlt:
       "Cool Care technician inspecting a wall-mounted split air conditioner for AC repair in Thiruvananthapuram",
     iconName: "wrench",
@@ -180,7 +180,7 @@ export const SERVICES: ServiceItem[] = [
       "Book split AC cleaning and maintenance in Sreekariyam, Pattom, Kowdiar, Medical College, Ulloor, and surrounding localities.",
     whatsappPrompt:
       "Hi Cool Care, I would like to book AC servicing and deep cleaning at my location.",
-    image: "/images/istockphoto-1284843352-612x612.webp",
+    image: "/images/ac-jet-wash-cleaning-trivandrum.webp",
     imageAlt:
       "Split AC indoor unit deep cleaning and coil washing service in Trivandrum by Cool Care",
     iconName: "sparkles",
@@ -229,7 +229,7 @@ export const SERVICES: ServiceItem[] = [
       "Providing home and office AC installation in Kazhakkoottam, Technopark area, Sreekariyam, Pattom, and across Trivandrum.",
     whatsappPrompt:
       "Hi Cool Care, I need a new AC installation at my home/office.",
-    image: "/images/istockphoto-2212216391-612x612.jpg",
+    image: "/images/ac-installation-trivandrum.jpg",
     imageAlt:
       "Neatly installed wall-mounted split air conditioner in a Thiruvananthapuram home and office by Cool Care",
     iconName: "plus-square",
@@ -253,7 +253,7 @@ export const SERVICES: ServiceItem[] = [
       "Reliable AC uninstallation and shifting service across Karamana, Vattiyoorkavu, Kazhakkoottam, Attingal, and Killimanoor.",
     whatsappPrompt:
       "Hi Cool Care, I need AC uninstallation / AC shifting and reinstallation service.",
-    image: "/images/istockphoto-1212662149-612x612.jpg",
+    image: "/images/ac-uninstallation-shifting-trivandrum.jpg",
     imageAlt:
       "AC uninstallation, shifting and reinstallation service across Thiruvananthapuram",
     imageFocalClass: "object-[50%_18%]",
@@ -279,7 +279,7 @@ export const SERVICES: ServiceItem[] = [
       "Available for new homes, villas, flats & commercial builds in Thiruvananthapuram, Kazhakkoottam, Pattom, Attingal, Varkala & Venjaramoodu.",
     whatsappPrompt:
       "Hi Cool Care, I need AC piping services (copper piping / concealed piping) for my building.",
-    image: "/images/istockphoto-2210162866-612x612.jpg",
+    image: "/images/ac-copper-piping-pressure-check-trivandrum.jpg",
     imageAlt:
       "Professional AC copper piping and concealed AC line installation services in Thiruvananthapuram by Cool Care",
     imageFocalClass: "object-[38%_50%]",
@@ -305,7 +305,7 @@ export const SERVICES: ServiceItem[] = [
       "Offering AC AMC services for homes, offices, clinics & shops across Trivandrum, Technopark, Pattom, Kowdiar, Karamana & Attingal.",
     whatsappPrompt:
       "Hi Cool Care, I would like details and pricing for AC AMC (Annual Maintenance Contract) services.",
-    image: "/images/istockphoto-2122076165-612x612.jpg",
+    image: "/images/ac-amc-maintenance-trivandrum.jpg",
     imageAlt:
       "Scheduled AC AMC annual maintenance and preventive servicing in Trivandrum by Cool Care",
     iconName: "amc",

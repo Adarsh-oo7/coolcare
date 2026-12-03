@@ -39,7 +39,15 @@ export function buildHvacBusinessSchema() {
     name: BUSINESS_CONFIG.brandName,
     alternateName: BUSINESS_CONFIG.legalName,
     url: `${BUSINESS_CONFIG.siteUrl}/`,
-    logo: `${BUSINESS_CONFIG.siteUrl}/images/cool-care-logo.png`,
+    logo: {
+      "@type": "ImageObject",
+      "@id": `${BUSINESS_CONFIG.siteUrl}/#logo`,
+      url: `${BUSINESS_CONFIG.siteUrl}/favicon-192x192.png`,
+      contentUrl: `${BUSINESS_CONFIG.siteUrl}/favicon-192x192.png`,
+      width: 192,
+      height: 192,
+      caption: BUSINESS_CONFIG.legalName,
+    },
     image: `${BUSINESS_CONFIG.siteUrl}/images/cool-care-og-banner.jpg`,
     description:
       "Trusted by 5,000+ clients across Thiruvananthapuram (Trivandrum). Cool Care provides doorstep AC repair, installation, uninstallation, AC copper piping, leak-checked R32/R410A/R22 gas filling, and AC AMC for Split, Window, Inverter, Cassette, Ductable, Centralised, and Tower ACs across all companies.",
