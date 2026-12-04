@@ -13,6 +13,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [
+        `${baseUrl}/images/cool-care-og-banner.jpg`,
+        `${baseUrl}/images/ac-service-trivandrum-hero.jpg`,
+        `${baseUrl}/images/ac-repair-trivandrum.jpg`,
+        `${baseUrl}/images/ac-jet-wash-cleaning-trivandrum.webp`,
+        `${baseUrl}/images/ac-gas-filling-check.jpg`,
+        `${baseUrl}/images/ac-installation-trivandrum.jpg`,
+      ],
       videos: [
         {
           title:
@@ -31,6 +39,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
+      images: [
+        `${baseUrl}/images/ac-deep-cleaning-service.jpg`,
+        `${baseUrl}/images/ac-repair-trivandrum.jpg`,
+        `${baseUrl}/images/ac-jet-wash-cleaning-trivandrum.webp`,
+        `${baseUrl}/images/ac-gas-filling-check.jpg`,
+        `${baseUrl}/images/ac-installation-trivandrum.jpg`,
+        `${baseUrl}/images/ac-uninstallation-shifting-trivandrum.jpg`,
+        `${baseUrl}/images/ac-copper-piping-pressure-check-trivandrum.jpg`,
+        `${baseUrl}/images/ac-amc-maintenance-trivandrum.jpg`,
+        `${baseUrl}/images/ac-installation-commercial.jpg`,
+      ],
     },
   ];
 }

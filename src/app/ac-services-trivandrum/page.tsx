@@ -23,7 +23,9 @@ import {
   SERVICES,
 } from "@/data/seo-data";
 import {
+  buildServiceHowToSchema,
   buildServicesBreadcrumbSchema,
+  buildServicesItemListSchema,
   buildWebPageSchema,
 } from "@/lib/schema";
 import { CallButton, WhatsAppButton } from "@/components/ActionButtons";
@@ -68,20 +70,39 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/ac-services-trivandrum/",
+    languages: {
+      "en-IN": "/ac-services-trivandrum/",
+      "x-default": "/ac-services-trivandrum/",
+    },
   },
   openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: BUSINESS_CONFIG.brandName,
     title: SERVICES_TITLE,
     description: SERVICES_DESCRIPTION,
     url: `${BUSINESS_CONFIG.siteUrl}/ac-services-trivandrum/`,
+    images: [
+      {
+        url: "/images/cool-care-og-banner.jpg",
+        width: 1024,
+        height: 341,
+        alt: "Cool Care AC Repair, Deep Cleaning, Gas Filling, Copper Piping & AMC in Thiruvananthapuram",
+      },
+    ],
   },
   twitter: {
+    card: "summary_large_image",
     title: SERVICES_TITLE,
     description: SERVICES_DESCRIPTION,
+    images: ["/images/cool-care-og-banner.jpg"],
   },
 };
 
 export default function AcServicesTrivandrumPage() {
   const breadcrumbSchema = buildServicesBreadcrumbSchema();
+  const itemListSchema = buildServicesItemListSchema();
+  const howToSchema = buildServiceHowToSchema();
   const webPageSchema = buildWebPageSchema({
     url: `${BUSINESS_CONFIG.siteUrl}/ac-services-trivandrum/`,
     name: SERVICES_TITLE,
@@ -97,6 +118,14 @@ export default function AcServicesTrivandrumPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
 
       {/* 1. SERVICES GUIDE HEADER — Authoritative Deep-Navy Banner */}

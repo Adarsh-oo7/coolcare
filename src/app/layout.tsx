@@ -17,6 +17,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS_CONFIG.siteUrl),
   applicationName: BUSINESS_CONFIG.brandName,
   authors: [{ name: BUSINESS_CONFIG.legalName }],
+  creator: BUSINESS_CONFIG.legalName,
+  publisher: BUSINESS_CONFIG.legalName,
+  category: "Home Services & HVAC Repair",
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: false,
+  },
+  other: {
+    "geo.region": "IN-KL",
+    "geo.placename": "Thiruvananthapuram, Kerala",
+    "geo.position": "8.5241;76.9366",
+    ICBM: "8.5241, 76.9366",
+  },
   manifest: "/site.webmanifest",
   icons: {
     icon: [

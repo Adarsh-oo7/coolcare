@@ -67,15 +67,32 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
+    languages: {
+      "en-IN": "/",
+      "x-default": "/",
+    },
   },
   openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: BUSINESS_CONFIG.brandName,
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     url: `${BUSINESS_CONFIG.siteUrl}/`,
+    images: [
+      {
+        url: "/images/cool-care-og-banner.jpg",
+        width: 1024,
+        height: 341,
+        alt: "Cool Care Service & Maintenance – 24/7 AC Repair & Service in Thiruvananthapuram",
+      },
+    ],
   },
   twitter: {
+    card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
+    images: ["/images/cool-care-og-banner.jpg"],
   },
 };
 
