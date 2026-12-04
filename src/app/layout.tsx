@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: `${BUSINESS_CONFIG.brandName} – AC Service & Repair Trivandrum`,
+    siteName: BUSINESS_CONFIG.brandName,
     images: [
       {
         url: "/images/cool-care-og-banner.jpg",

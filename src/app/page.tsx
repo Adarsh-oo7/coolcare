@@ -142,6 +142,7 @@ export default function HomePage() {
                 <span className="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-[#00449E] sm:text-sm">
                   AC Service &amp; Repair in Thiruvananthapuram
                 </span>
+                <span className="sr-only"> — </span>
                 Stay Cool. We&apos;ve Got Your{" "}
                 <span className="text-[#0A4DA3]">Comfort Covered.</span>
               </h1>

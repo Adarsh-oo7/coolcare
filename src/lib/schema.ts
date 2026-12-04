@@ -127,8 +127,13 @@ export function buildWebSiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${BUSINESS_CONFIG.siteUrl}/#website`,
-    url: BUSINESS_CONFIG.siteUrl,
-    name: `${BUSINESS_CONFIG.brandName} – AC Service & Repair in Thiruvananthapuram`,
+    url: `${BUSINESS_CONFIG.siteUrl}/`,
+    name: BUSINESS_CONFIG.brandName,
+    alternateName: [
+      "Cool Care AC Service",
+      BUSINESS_CONFIG.legalName,
+      "coolcareacservice.com",
+    ],
     inLanguage: ["en-IN", "ml-IN"],
     publisher: {
       "@id": `${BUSINESS_CONFIG.siteUrl}/#hvac-business`,

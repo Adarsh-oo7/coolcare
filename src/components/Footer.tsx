@@ -45,9 +45,9 @@ export function Footer() {
 
           {/* Internal Links — Services */}
           <div className="lg:col-span-3">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+            <p className="font-heading text-sm font-bold uppercase tracking-wider text-white">
               AC Services
-            </h2>
+            </p>
             <ul className="mt-3.5 space-y-2 text-sm">
               {SERVICES.map((service) => (
                 <li key={service.id}>
@@ -65,9 +65,9 @@ export function Footer() {
 
           {/* Confirmed Service Locations */}
           <div className="lg:col-span-2">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+            <p className="font-heading text-sm font-bold uppercase tracking-wider text-white">
               District Hubs
-            </h2>
+            </p>
             <ul className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-sky-100/80 sm:grid-cols-1">
               {[
                 "Trivandrum City",
@@ -95,9 +95,9 @@ export function Footer() {
 
           {/* Contact & Quick Navigation */}
           <div className="lg:col-span-3">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+            <p className="font-heading text-sm font-bold uppercase tracking-wider text-white">
               Contact 24/7
-            </h2>
+            </p>
             <ul className="mt-3.5 space-y-2.5 text-sm">
               <li>
                 <a
