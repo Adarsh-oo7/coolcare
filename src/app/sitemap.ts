@@ -1,19 +1,11 @@
 import type { MetadataRoute } from "next";
 import { BUSINESS_CONFIG } from "@/config/business";
-import { LOCATION_HUBS } from "@/data/locations-data";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = BUSINESS_CONFIG.siteUrl.replace(/\/$/, "");
   const lastModified = new Date("2026-12-04T00:00:00+05:30");
-
-  const locationEntries: MetadataRoute.Sitemap = LOCATION_HUBS.map((hub) => ({
-    url: `${baseUrl}/${hub.slug}/`,
-    lastModified,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
 
   return [
     {
@@ -38,8 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/ac-services-trivandrum/`,
       lastModified,
       changeFrequency: "weekly",
-      priority: 0.95,
+      priority: 0.9,
     },
-    ...locationEntries,
   ];
 }

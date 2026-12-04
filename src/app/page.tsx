@@ -15,12 +15,12 @@ import {
 import { BUSINESS_CONFIG } from "@/config/business";
 import {
   CONFIRMED_MAIN_AREAS,
+  COVERAGE_TABLE_ROWS,
   HOME_FAQS,
   SERVICES,
   TRUST_STATS,
   WHY_CHOOSE_POINTS,
 } from "@/data/seo-data";
-import { LOCATION_HUBS } from "@/data/locations-data";
 import { buildFaqSchema, buildVideoSchema, buildWebPageSchema } from "@/lib/schema";
 import { CallButton, WhatsAppButton } from "@/components/ActionButtons";
 import { BookingForm } from "@/components/BookingForm";
@@ -441,29 +441,23 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {LOCATION_HUBS.map((hub) => (
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {COVERAGE_TABLE_ROWS.map((row) => (
               <Link
-                key={hub.slug}
-                href={`/${hub.slug}/`}
+                key={row.zone}
+                href="/ac-services-trivandrum/#areas-we-serve"
                 prefetch
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 transition-colors duration-75 hover:border-[#0A4DA3]"
+                className="group rounded-xl border border-slate-200 bg-white p-4 transition-colors duration-75 hover:border-[#0A4DA3]/50"
               >
-                <div>
-                  <div className="flex items-center gap-1.5 text-[#0A4DA3]">
-                    <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <h3 className="text-sm font-bold text-[#0A274D] group-hover:text-[#0A4DA3]">
-                      {hub.shortName}
-                    </h3>
-                  </div>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                    {hub.primaryAreas.slice(0, 5).join(", ")}
-                  </p>
+                <div className="flex items-center gap-2 text-[#0A4DA3]">
+                  <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <h3 className="text-sm font-bold text-[#0A274D] group-hover:text-[#0A4DA3]">
+                    {row.zone}
+                  </h3>
                 </div>
-                <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#0A4DA3]">
-                  <span>AC service page</span>
-                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                </span>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  {row.primaryHubs}
+                </p>
               </Link>
             ))}
           </div>

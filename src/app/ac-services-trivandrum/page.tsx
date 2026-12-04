@@ -22,7 +22,6 @@ import {
   SERVICE_PROCESS_STEPS,
   SERVICES,
 } from "@/data/seo-data";
-import { LOCATION_HUBS } from "@/data/locations-data";
 import {
   buildServicesBreadcrumbSchema,
   buildWebPageSchema,
@@ -502,30 +501,6 @@ export default function AcServicesTrivandrumPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </div>
-
-          {/* Dedicated Location Hub Pages Across All 6 Taluks */}
-          <div className="mt-12">
-            <h3 className="mb-4 text-center text-lg font-bold text-[#0A274D] sm:text-xl">
-              Explore Dedicated AC Service Pages by Location
-            </h3>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {LOCATION_HUBS.map((hub) => (
-                <Link
-                  key={hub.slug}
-                  href={`/${hub.slug}/`}
-                  prefetch
-                  className="group rounded-xl border border-slate-200 bg-[#F8FBFF] p-4 transition-colors duration-75 hover:border-[#0A4DA3] hover:bg-white"
-                >
-                  <p className="text-sm font-bold text-[#0A274D] group-hover:text-[#0A4DA3]">
-                    AC Service in {hub.shortName}
-                  </p>
-                  <p className="mt-1 line-clamp-2 text-xs text-slate-600">
-                    {hub.primaryAreas.slice(0, 4).join(", ")}
-                  </p>
-                </Link>
-              ))}
             </div>
           </div>
 

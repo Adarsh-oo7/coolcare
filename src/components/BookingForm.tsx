@@ -13,17 +13,15 @@ import { trackConversion } from "@/lib/analytics";
 interface BookingFormProps {
   compact?: boolean;
   defaultService?: string;
-  defaultLocation?: string;
 }
 
 export function BookingForm({
   compact = false,
   defaultService = "AC Repair",
-  defaultLocation = "",
 }: BookingFormProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [location, setLocation] = useState(defaultLocation);
+  const [location, setLocation] = useState("");
   const [service, setService] = useState(defaultService);
   const [details, setDetails] = useState("");
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
