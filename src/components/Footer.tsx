@@ -7,6 +7,7 @@ import {
   buildWhatsAppUrl,
 } from "@/config/business";
 import { SERVICES } from "@/data/seo-data";
+import { LOCATION_HUBS } from "@/data/locations-data";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -68,19 +69,16 @@ export function Footer() {
             <p className="font-heading text-sm font-bold uppercase tracking-wider text-white">
               District Hubs
             </p>
-            <ul className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-sky-100/80 sm:grid-cols-1">
-              {[
-                "Trivandrum City",
-                "Kazhakkoottam",
-                "Pattom & Kowdiar",
-                "Attingal & Varkala",
-                "Nedumangad",
-                "Kattakada",
-                "Neyyattinkara",
-                "Parassala & Kovalam",
-              ].map((area) => (
-                <li key={area} className="truncate">
-                  {area}
+            <ul className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-sky-100/80 sm:grid-cols-1 sm:text-sm">
+              {LOCATION_HUBS.map((hub) => (
+                <li key={hub.slug} className="truncate">
+                  <Link
+                    href={`/${hub.slug}/`}
+                    prefetch
+                    className="transition-colors duration-75 hover:text-[#00D8F5]"
+                  >
+                    {hub.shortName}
+                  </Link>
                 </li>
               ))}
             </ul>

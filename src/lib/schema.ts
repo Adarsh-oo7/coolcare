@@ -219,3 +219,66 @@ export function buildVideoSchema() {
     },
   };
 }
+
+export function buildLocationBreadcrumbSchema(params: {
+  slug: string;
+  shortName: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home – AC Service Trivandrum",
+        item: `${BUSINESS_CONFIG.siteUrl}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "AC Services & Areas",
+        item: `${BUSINESS_CONFIG.siteUrl}/ac-services-trivandrum/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: `AC Service in ${params.shortName}`,
+        item: `${BUSINESS_CONFIG.siteUrl}/${params.slug}/`,
+      },
+    ],
+  };
+}
+
+export function buildLocationServiceSchema(params: {
+  slug: string;
+  name: string;
+  description: string;
+  primaryAreas: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${BUSINESS_CONFIG.siteUrl}/${params.slug}/#local-service`,
+    name: `AC Service & Repair in ${params.name}`,
+    serviceType: "Air Conditioning Repair, Cleaning, Gas Filling, Installation & AMC",
+    description: params.description,
+    url: `${BUSINESS_CONFIG.siteUrl}/${params.slug}/`,
+    provider: {
+      "@id": `${BUSINESS_CONFIG.siteUrl}/#hvac-business`,
+    },
+    areaServed: params.primaryAreas.map((area) => ({
+      "@type": "AdministrativeArea",
+      name: `${area}, Thiruvananthapuram, Kerala, India`,
+    })),
+    availableChannel: {
+      "@type": "ServiceChannel",
+      servicePhone: {
+        "@type": "ContactPoint",
+        telephone: BUSINESS_CONFIG.phoneHref,
+        contactType: "customer service",
+        availableLanguage: ["English", "Malayalam"],
+      },
+    },
+  };
+}
