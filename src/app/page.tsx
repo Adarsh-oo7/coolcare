@@ -36,6 +36,11 @@ export const metadata: Metadata = {
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   keywords: [
+    "AC service near me",
+    "AC repair near me",
+    "AC technician near me",
+    "AC gas refill near me",
+    "best AC service centre near me",
     "AC service in Trivandrum",
     "AC repair in Trivandrum",
     "AC service centre Thiruvananthapuram",
@@ -165,7 +170,11 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base lg:text-[17px]">
-                Reliable 24/7 AC repair, deep cleaning, gas filling, copper piping,
+                Looking for reliable 24/7{" "}
+                <strong className="font-semibold text-[#0A274D]">
+                  AC service &amp; repair near you
+                </strong>
+                ? Cool Care provides doorstep deep cleaning, gas filling, copper piping,
                 installation &amp; AMC across all locations in Thiruvananthapuram
                 (Trivandrum) district — trusted by {BUSINESS_CONFIG.clientsServed} homes
                 and businesses for all AC brands.
@@ -441,7 +450,8 @@ export default function HomePage() {
                 AC Service Across All Locations in Thiruvananthapuram District
               </h2>
               <p className="mt-1.5 text-sm text-slate-600">
-                Complete district-wide doorstep coverage across{" "}
+                Need an AC technician near you? Operating 24/7 from Sreekariyam with
+                district-wide doorstep coverage across{" "}
                 <strong className="font-semibold text-[#0A274D]">
                   {CONFIRMED_MAIN_AREAS.slice(1).join(", ")}
                 </strong>{" "}

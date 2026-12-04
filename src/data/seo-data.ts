@@ -804,6 +804,12 @@ export const COVERAGE_TABLE_ROWS: CoverageRow[] = [
 
 export const HOME_FAQS: FaqItem[] = [
   {
+    question: "How fast can I book an AC service or technician near me in Thiruvananthapuram?",
+    answer:
+      "Cool Care operates 24/7 from Sreekariyam with mobile AC technicians covering all locations in Thiruvananthapuram district—including Kazhakkoottam, Technopark, Pattom, Kowdiar, Karamana, Kovalam, Attingal, Varkala, Killimanoor, Venjaramoodu, Nedumangad, Kattakada, and Neyyattinkara. Call or WhatsApp +91 99475 05260 with your area to get the nearest available technician dispatched.",
+    language: "en",
+  },
+  {
     question: "Do you provide AC repair at home in Trivandrum?",
     answer:
       "Yes. Cool Care provides 24/7 doorstep home AC repair, servicing, and maintenance across all places in Thiruvananthapuram (Trivandrum) district for both Inverter and Non-Inverter ACs.",

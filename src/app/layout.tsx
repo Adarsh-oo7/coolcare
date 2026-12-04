@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   },
   other: {
     "geo.region": "IN-KL",
-    "geo.placename": "Thiruvananthapuram, Kerala",
-    "geo.position": "8.5241;76.9366",
-    ICBM: "8.5241, 76.9366",
+    "geo.placename": "Sreekariyam, Thiruvananthapuram, Kerala",
+    "geo.position": "8.5476;76.9158",
+    ICBM: "8.5476, 76.9158",
   },
   manifest: "/site.webmanifest",
   icons: {

@@ -42,6 +42,10 @@ export const metadata: Metadata = {
   title: SERVICES_TITLE,
   description: SERVICES_DESCRIPTION,
   keywords: [
+    "AC service near me",
+    "AC repair near me",
+    "AC technician near me",
+    "AC gas refill near me",
     "AC repair and service in Trivandrum",
     "Inverter AC repair Trivandrum",
     "Split AC service Trivandrum",
