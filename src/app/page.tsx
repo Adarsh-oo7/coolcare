@@ -5,7 +5,6 @@ import {
   ArrowRight,
   CheckCircle2,
   MapPin,
-  Star,
   ExternalLink,
   Clock,
   Phone,
@@ -87,8 +86,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/cool-care-og-banner.jpg",
-        width: 1024,
-        height: 341,
+        width: 1200,
+        height: 630,
         alt: "Cool Care Service & Maintenance – 24/7 AC Repair & Service in Thiruvananthapuram",
       },
     ],
@@ -161,12 +160,22 @@ export default function HomePage() {
               </div>
 
               <h1 className="mt-4 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0A274D] sm:text-4xl lg:text-[2.75rem]">
-                <span className="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-[#00449E] sm:text-sm">
-                  AC Service &amp; Repair in Thiruvananthapuram
+                <span className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#00449E] sm:text-sm">
+                  <Image
+                    src="/images/coolcare-emblem.png"
+                    alt=""
+                    width={24}
+                    height={24}
+                    aria-hidden="true"
+                    className="h-6 w-6 shrink-0"
+                  />
+                  <span>AC Service &amp; Repair in Thiruvananthapuram</span>
                 </span>
                 <span className="sr-only"> — </span>
-                Stay Cool. We&apos;ve Got Your{" "}
-                <span className="text-[#0A4DA3]">Comfort Covered.</span>
+                <span className="block">
+                  Stay Cool. We&apos;ve Got Your{" "}
+                  <span className="text-[#0A4DA3]">Comfort Covered.</span>
+                </span>
               </h1>
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base lg:text-[17px]">
@@ -373,8 +382,15 @@ export default function HomePage() {
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Photo + Short Intro + Google Review CTA */}
             <div className="min-w-0 lg:col-span-5">
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" aria-hidden="true" />
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
+                <Image
+                  src="/images/coolcare-emblem.png"
+                  alt=""
+                  width={22}
+                  height={22}
+                  aria-hidden="true"
+                  className="h-5.5 w-5.5 shrink-0"
+                />
                 <span>Why Cool Care • 5,000+ Clients</span>
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
@@ -520,8 +536,16 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
-                24/7 Support • Direct Contact
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
+                <Image
+                  src="/images/coolcare-emblem.png"
+                  alt=""
+                  width={22}
+                  height={22}
+                  aria-hidden="true"
+                  className="h-5.5 w-5.5 shrink-0"
+                />
+                <span>24/7 Support • Direct Contact</span>
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl">
                 Need AC Repair or Servicing in Thiruvananthapuram?

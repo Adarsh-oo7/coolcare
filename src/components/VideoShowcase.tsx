@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Play, Volume2, CheckCircle2, Film, Instagram, ChevronDown } from "lucide-react";
+import Image from "next/image";
+import { Play, Volume2, CheckCircle2, Instagram, ChevronDown } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { VIDEO_TRANSCRIPT } from "@/data/seo-data";
 import { CallButton, WhatsAppButton } from "@/components/ActionButtons";
@@ -70,8 +71,15 @@ export function VideoShowcase() {
 
             {/* Video Story & Conversion Column */}
             <div className="min-w-0 lg:col-span-7">
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
-                <Film className="h-3.5 w-3.5" aria-hidden="true" />
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
+                <Image
+                  src="/images/coolcare-emblem.png"
+                  alt=""
+                  width={22}
+                  height={22}
+                  aria-hidden="true"
+                  className="h-5.5 w-5.5 shrink-0"
+                />
                 <span>Official Video • മലയാളം വീഡിയോ</span>
               </p>
 

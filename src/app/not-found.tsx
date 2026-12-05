@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Home } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
@@ -16,6 +17,15 @@ export default function NotFound() {
   return (
     <section className="bg-[#EAF4FF] py-16 sm:py-24">
       <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
+        <div className="mb-4 flex justify-center">
+          <Image
+            src="/images/coolcare-emblem.png"
+            alt="Cool Care Service & Maintenance"
+            width={60}
+            height={60}
+            className="h-15 w-15"
+          />
+        </div>
         <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00449E] ring-1 ring-sky-200">
           404 • Page Not Found
         </span>

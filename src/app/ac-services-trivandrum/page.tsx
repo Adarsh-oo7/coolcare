@@ -89,8 +89,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/cool-care-og-banner.jpg",
-        width: 1024,
-        height: 341,
+        width: 1200,
+        height: 630,
         alt: "Cool Care AC Repair, Deep Cleaning, Gas Filling, Copper Piping & AMC in Thiruvananthapuram",
       },
     ],
@@ -162,6 +162,20 @@ export default function AcServicesTrivandrumPage() {
 
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold sm:text-sm">
+              <span className="inline-flex items-center gap-2 text-white">
+                <Image
+                  src="/images/coolcare-emblem.png"
+                  alt=""
+                  width={24}
+                  height={24}
+                  aria-hidden="true"
+                  className="h-6 w-6 shrink-0"
+                />
+                <span>Cool Care</span>
+              </span>
+              <span aria-hidden="true" className="text-white/25">
+                |
+              </span>
               <span className="inline-flex items-center gap-1.5 text-emerald-300">
                 <Clock className="h-4 w-4" aria-hidden="true" />
                 <span>24/7 Available</span>
@@ -587,8 +601,16 @@ export default function AcServicesTrivandrumPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
-                5,000+ Clients Served • 24/7 Booking
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#00449E]">
+                <Image
+                  src="/images/coolcare-emblem.png"
+                  alt=""
+                  width={22}
+                  height={22}
+                  aria-hidden="true"
+                  className="h-5.5 w-5.5 shrink-0"
+                />
+                <span>5,000+ Clients Served • 24/7 Booking</span>
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0A274D] sm:text-3xl lg:text-4xl">
                 Book Your AC Service with Cool Care

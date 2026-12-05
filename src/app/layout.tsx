@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { FloatingCtaBar } from "@/components/FloatingCtaBar";
 
 export const viewport: Viewport = {
-  themeColor: "#EAF4FF",
+  themeColor: "#0A4DA3",
   width: "device-width",
   initialScale: 1,
 };
@@ -41,6 +41,7 @@ export const metadata: Metadata = {
       { url: "/favicon-144x144.png", sizes: "144x144", type: "image/png" },
       { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
       { url: "/favicon-384x384.png", sizes: "384x384", type: "image/png" },
+      { url: "/favicon.png", sizes: "512x512", type: "image/png" },
       { url: "/favicon-576x576.png", sizes: "576x576", type: "image/png" },
     ],
     shortcut: [{ url: "/favicon.ico", type: "image/x-icon" }],
@@ -68,8 +69,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/cool-care-og-banner.jpg",
-        width: 1024,
-        height: 341,
+        width: 1200,
+        height: 630,
         alt: "Cool Care Service & Maintenance – AC Repair & Service in Thiruvananthapuram",
       },
     ],

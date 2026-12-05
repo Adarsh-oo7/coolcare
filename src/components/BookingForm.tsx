@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Image from "next/image";
 import { CalendarCheck2, Phone, CheckCircle2, ShieldCheck } from "lucide-react";
 import {
   buildCallUrl,
@@ -61,12 +62,23 @@ export function BookingForm({
           </span>
           <span className="text-slate-500">No upfront payment</span>
         </div>
-        <p className="mt-1.5 font-heading text-lg font-bold tracking-tight text-[#0A274D] sm:text-xl">
-          Book Your AC Technician
-        </p>
-        <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
-          Share your locality &amp; issue for fast WhatsApp confirmation.
-        </p>
+        <div className="mt-2 flex items-center gap-3">
+          <Image
+            src="/images/coolcare-emblem.png"
+            alt="Cool Care emblem"
+            width={36}
+            height={36}
+            className="h-9 w-9 shrink-0"
+          />
+          <div className="min-w-0">
+            <p className="font-heading text-lg font-bold tracking-tight text-[#0A274D] sm:text-xl">
+              Book Your AC Technician
+            </p>
+            <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
+              Share your locality &amp; issue for fast WhatsApp confirmation.
+            </p>
+          </div>
+        </div>
       </div>
 
       <form
