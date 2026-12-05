@@ -26,7 +26,7 @@ export function Footer() {
               <Image
                 src="/images/cool-care-logo.png"
                 alt="Cool Care Service & Maintenance"
-                width={200}
+                width={216}
                 height={58}
                 className="h-10 w-auto sm:h-11"
               />

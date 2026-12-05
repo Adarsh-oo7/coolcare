@@ -99,7 +99,7 @@ export function Navbar() {
             <Image
               src="/images/cool-care-logo.png"
               alt="Cool Care Service & Maintenance Logo"
-              width={200}
+              width={216}
               height={58}
               priority
               className="h-9 w-auto sm:h-11"
